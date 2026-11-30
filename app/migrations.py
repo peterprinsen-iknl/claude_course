@@ -129,4 +129,23 @@ DROP TABLE answer_option_old;
 DROP TABLE question_old;
 """
 
-MIGRATIONS = [M1, M2, M3]
+# 4: spec 004 - invites
+M4 = """
+CREATE TABLE invite (
+    id              TEXT PRIMARY KEY,
+    candidate_name  TEXT NOT NULL CHECK (length(trim(candidate_name)) > 0 AND length(candidate_name) <= 200),
+    candidate_email TEXT NOT NULL CHECK (length(candidate_email) <= 254),
+    token           TEXT NOT NULL UNIQUE,  -- part of the exam link; kept readable so the same link can be resent
+    status          TEXT NOT NULL CHECK (status IN ('invited', 'started', 'submitted', 'revoked')),
+    created_by      TEXT NOT NULL REFERENCES examiner (id),
+    created_at      TEXT NOT NULL,
+    started_at      TEXT,
+    submitted_at    TEXT,
+    revoked_at      TEXT
+);
+
+-- An email address has at most one invite that is still active.
+CREATE UNIQUE INDEX invite_one_active_per_email ON invite (candidate_email) WHERE status IN ('invited', 'started');
+"""
+
+MIGRATIONS = [M1, M2, M3, M4]

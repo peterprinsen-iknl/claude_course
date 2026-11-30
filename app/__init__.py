@@ -3,7 +3,7 @@ import secrets
 
 from flask import Flask, g, render_template
 
-from . import accounts, auth, cli, db, questions, security
+from . import accounts, auth, cli, db, exam, invites, questions, security
 
 
 def _secret_key(instance_path):
@@ -75,6 +75,8 @@ def create_app(test_config=None):
     app.register_blueprint(auth.bp)
     app.register_blueprint(accounts.bp)
     app.register_blueprint(questions.bp)
+    app.register_blueprint(invites.bp)
+    app.register_blueprint(exam.bp)
 
     @app.get("/")
     @auth.examiner_required

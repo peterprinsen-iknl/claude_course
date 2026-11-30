@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Invite a candidate{% endblock %}
+{% block content %}
+<h1>Invite a candidate</h1>
+<p class="muted">The candidate receives an email with a personal link. The link gives one attempt and does not expire.</p>
+<form method="post" novalidate id="invite-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" maxlength="200" value="{{ form.name }}" class="{{ 'invalid' if errors.name }}">
+  {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" maxlength="254" value="{{ form.email }}" class="{{ 'invalid' if errors.email }}">
+  {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+  <button type="submit">Send invite</button>
+</form>
+<script>
+  document.getElementById('invite-form').addEventListener('submit', function (e) {
+    var button = this.querySelector('button[type=submit]');
+    if (button.disabled) { e.preventDefault(); return; }
+    setTimeout(function () { button.disabled = true; }, 0);
+  });
+</script>
+{% endblock %}

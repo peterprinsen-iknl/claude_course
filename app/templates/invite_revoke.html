@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Revoke access{% endblock %}
+{% block content %}
+<h1>Revoke access</h1>
+<p>Revoke access for <strong>{{ invite.candidate_name }}</strong> ({{ invite.candidate_email }})?
+The link stops working immediately. {% if invite.status == 'started' %}Answers already given are kept, but the candidate can no longer answer or submit.{% endif %}</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="danger">Revoke access</button>
+  <a href="{{ url_for('invites.invite_list') }}">Cancel</a>
+</form>
+{% endblock %}
