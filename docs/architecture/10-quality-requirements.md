@@ -50,7 +50,7 @@ flowchart LR
 | F4 | Performance | Open results overview with 500 candidates | Loads under 2 s at p95 | p95 < 2 s | 006 NFR-002 | None: no test with 500 rows |
 | F5 | Scalability | 50 candidates take the exam at once | No degradation | >= 50 concurrent | 005 NFR-006 | None: no load test. One SQLite file with a 5 s busy timeout; write concurrency has not been verified |
 | U1 | Usability | Exam opened on a phone | Usable | Phone and desktop | 005 NFR-005 | Code only: viewport meta tag and fluid `max-width` layout in `app/templates/base.html`. No test |
-| U2 | Usability | Examiner reviews an attempt with many questions | Fully correct questions are light green and also labelled "Full marks" | Dark text on the green with contrast of at least 4.5:1; not colour alone | 009 NFR-001 | Test: `test_fully_correct_questions_are_light_green_with_a_label`. Contrast is chosen by design (`#e0f4e0` with `#111`), not checked automatically |
+| U2 | Usability | Examiner reviews an attempt with many questions | Every question is light green ("Full marks") or light red ("Not fully correct"), with a text label | Dark text on both colours with contrast of at least 4.5:1; not colour alone | 009 NFR-001, 010 NFR-001, 010 NFR-002 | Test: `test_fully_correct_questions_are_light_green_with_a_label`, `test_wrong_and_blank_questions_are_red_with_a_label`, `test_every_question_is_either_green_or_red`. Contrast is chosen by design (`#e0f4e0` and `#fde4e4` with `#111`), not checked automatically |
 
 ## Requirements without coverage
 

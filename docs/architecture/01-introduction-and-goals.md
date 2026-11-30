@@ -12,7 +12,7 @@ Capabilities by story-map activity (story numbers from `docs/product/story-map.m
 | Manage the question bank | 001, 002, 020, 003 | Add multiple-choice, open number-series and true/false questions; edit and delete them (versioned, answered questions keep their old version) | 001, 002, 008, 003 |
 | Manage candidate access | 005, 007 | Invite a candidate by email with a unique exam link; resend; revoke | 004 |
 | Take the exam | 008, 009, 010, 011 | Open link, read instructions, answer all three question types without a time limit, autosave and resume, submit with confirmation | 005 |
-| Review scores | 012, 013, 014, 015, 016, 017, 021 | Automatic scoring of multiple-choice, true/false and number-series answers; override with a note; overview with filter, sort and CSV export; pass at 80% (`PASS_PERCENT` in `app/scoring.py`); candidate sees the result once the examiner releases it; questions answered with full marks are highlighted in light green on the review page | 006, 009 |
+| Review scores | 012, 013, 014, 015, 016, 017, 021, 022 | Automatic scoring of multiple-choice, true/false and number-series answers; override with a note; overview with filter, sort and CSV export; pass at 80% (`PASS_PERCENT` in `app/scoring.py`); candidate sees the result once the examiner releases it; on the review page every question is light green (full marks) or light red (anything less) | 006, 009, 010 |
 
 Also in the repository: the 101 IWF 2026 questions ship as the default question bank (`app/data/default_questions.json`, loaded once by `app/seed.py`), and `flask import-questions` imports IWF exam PDFs (`app/importer.py`). These are not separate stories in the story map.
 

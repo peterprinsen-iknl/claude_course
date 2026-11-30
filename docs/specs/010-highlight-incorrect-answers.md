@@ -21,7 +21,7 @@
 | --------------- | ---------------------------------------------------------------------- |
 | Feature ID      | 010                                                                    |
 | Stories         | 022                                                                    |
-| Status          | Draft                                                                  |
+| Status          | Implemented                                                            |
 | Author          | peterprinsen                                                           |
 | Created         | 2026-11-30                                                             |
 | Last updated    | 2026-11-30                                                             |
@@ -150,11 +150,11 @@ No new data. The colour is derived from the final score and maximum score of eac
 ### 9.1 Dependencies
 
 - Spec 006 (review page, final score, overrides)
-- Spec 009 (the green highlight). **This spec changes spec 009** once implemented:
+- Spec 009 (the green highlight). **This spec changes spec 009** (spec 009 has been amended accordingly):
   - 009 FR-002 ("wrong, partly correct and unanswered questions keep the normal background") is replaced by FR-001 and FR-002 above.
   - 009 SC-002 and the 009 non-goal "Colouring partly correct, wrong or blank questions" no longer hold.
   - 009 EC-2 and EC-3 become red instead of "not highlighted".
-  - The tests of spec 009 that assert the normal background (`test_wrong_partial_and_blank_questions_are_not_highlighted`, and the "not highlighted" assertions in `test_the_highlight_follows_overrides` and `test_fully_correct_questions_are_light_green_with_a_label`) must be updated with the implementation, and spec 009 amended.
+  - The tests of spec 009 that assert the normal background were replaced by the green-or-red tests in `tests/test_scoring_and_results.py` (`test_wrong_and_blank_questions_are_red_with_a_label`, `test_every_question_is_either_green_or_red` and others).
 
 ### 9.2 Constraints
 

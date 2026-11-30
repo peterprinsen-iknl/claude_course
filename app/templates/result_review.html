@@ -2,10 +2,12 @@
 {% block title %}Review {{ attempt.candidate_name }}{% endblock %}
 {% block head %}
   <style>
-    /* Full marks: light green with dark text (contrast well above 4.5:1). */
+    /* Every question is green (full marks) or red (anything less), with dark text (contrast well above 4.5:1). */
     .question-result { border-top: 1px solid #ccc; margin-top: 1.5rem; padding: .5rem .75rem; }
     .question-result.full-marks { background: #e0f4e0; border-left: 5px solid #2e7d32; color: #111; }
     .full-marks-label { font-weight: 600; color: #1b5e20; }
+    .question-result.incorrect { background: #fde4e4; border-left: 5px solid #c62828; color: #111; }
+    .incorrect-label { font-weight: 600; color: #8e0000; }
   </style>
 {% endblock %}
 {% block content %}
@@ -34,9 +36,9 @@
 </p>
 
 {% for item in items %}
-<section class="question-result{{ ' full-marks' if item.final == item.max_score }}" data-position="{{ item.position }}">
+<section class="question-result {{ 'full-marks' if item.final == item.max_score else 'incorrect' }}" data-position="{{ item.position }}">
   <h2 style="font-size:1.1rem">Question {{ item.position }}: {{ item.text }}</h2>
-  {% if item.final == item.max_score %}<p class="full-marks-label">&#10003; Full marks</p>{% endif %}
+  {% if item.final == item.max_score %}<p class="full-marks-label">&#10003; Full marks</p>{% else %}<p class="incorrect-label">&#10007; Not fully correct</p>{% endif %}
   <table>
     <tr><th scope="row">Candidate's answer</th><td>{{ item.given if item.given else '(no answer)' }}</td></tr>
     <tr><th scope="row">Correct answer</th><td>{{ item.correct }}</td></tr>

@@ -449,12 +449,45 @@ def test_fully_correct_questions_are_light_green_with_a_label(app, examiner_clie
     assert "#e0f4e0" in page  # the light green
 
 
-def test_wrong_partial_and_blank_questions_are_not_highlighted(app, examiner_client, exam, bank, query):
-    exam({"mc1": "B", "open": "7391"})  # wrong; partial credit (3 of 4); the other questions are blank
+# --- spec 010: everything below full marks is light red ----------------------------------
+
+GREEN, RED = "question-result full-marks", "question-result incorrect"
+
+
+def test_wrong_and_blank_questions_are_red_with_a_label(app, examiner_client, exam, bank, query):
+    exam({"mc1": "B", "mc2": "A"})  # mc1 wrong, mc2 right, the other four questions blank
     aid = attempt_id(query)
+    page = examiner_client.get(f"/results/{aid}").get_data(as_text=True)
+    found = sections(page)
+    assert found[position_in_review(query, bank, "mc1", aid)] == RED  # wrong
+    assert found[position_in_review(query, bank, "mc3", aid)] == RED  # blank
+    assert found[position_in_review(query, bank, "mc2", aid)] == GREEN
+    assert page.count("Not fully correct</p>") == 5  # the label does not rely on colour alone
+    assert "#fde4e4" in page  # the light red
+
+
+def test_partly_correct_open_questions_are_red(app, examiner_client, exam, bank, query):
+    exam({"open": "7391"})  # one entry missing: 3 of 4 points
+    aid = attempt_id(query)
+    assert scores(query) and any(row[1] == 4 and row[2] == 3 for row in scores(query))
     found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert found[position_in_review(query, bank, "open", aid)] == RED
+
+
+def test_an_unanswered_open_question_that_still_scores_points_is_red(app, examiner_client, exam, bank, query):
+    exam({})  # nothing answered: the open question scores 2 of 4 (spec 006 EC-12)
+    aid = attempt_id(query)
+    assert any(row[1] == 4 and row[2] == 2 for row in scores(query))
+    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert found[position_in_review(query, bank, "open", aid)] == RED
+
+
+def test_every_question_is_either_green_or_red(app, examiner_client, exam, bank, query):
+    exam({"mc1": "A", "mc2": "B", "open": "7391"})  # right, wrong, partial, and three blanks
+    found = sections(examiner_client.get(f"/results/{attempt_id(query)}").get_data(as_text=True))
     assert len(found) == 6
-    assert all("full-marks" not in classes for classes in found.values())
+    assert set(found.values()) <= {GREEN, RED}
+    assert list(found.values()).count(GREEN) == 1
 
 
 def test_the_highlight_follows_overrides(app, examiner_client, exam, bank, query):
@@ -462,15 +495,15 @@ def test_the_highlight_follows_overrides(app, examiner_client, exam, bank, query
     aid = attempt_id(query)
     right, wrong = item_id(query, bank, "mc1"), item_id(query, bank, "mc2")
     p_right, p_wrong = position_in_review(query, bank, "mc1", aid), position_in_review(query, bank, "mc2", aid)
+    page = lambda: sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))  # noqa: E731
+    assert page()[p_right] == GREEN and page()[p_wrong] == RED
 
     override(examiner_client, aid, wrong, 1, rev=revision(query, wrong))  # up to full marks
     override(examiner_client, aid, right, 0, rev=revision(query, right))  # down to zero
-    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
-    assert "full-marks" in found[p_wrong] and "full-marks" not in found[p_right]
+    assert page()[p_wrong] == GREEN and page()[p_right] == RED
 
     examiner_client.post(f"/results/{aid}/questions/{wrong}/override/remove")  # back to the automatic score
-    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
-    assert "full-marks" not in found[p_wrong]
+    assert page()[p_wrong] == RED
 
 
 def test_true_false_questions_are_highlighted_too(app, examiner_client, add_tf_for_review, make_invite, query):
@@ -489,11 +522,27 @@ def test_true_false_questions_are_highlighted_too(app, examiner_client, add_tf_f
     assert "full-marks" in found[position]
 
 
+def test_a_wrong_true_false_answer_is_red(app, examiner_client, add_tf_for_review, make_invite, query):
+    qid = add_tf_for_review("Wrong statement", True)
+    token = make_invite(token="tf-red")
+    candidate = app.test_client()
+    candidate.post(f"/exam/{token}/start")
+    from app.db import get_db
+
+    with app.app_context():
+        position = get_db().execute("SELECT position FROM attempt_question WHERE question_id = ?", (qid,)).fetchone()[0]
+    candidate.post(f"/exam/{token}/answers/{position}", data={"answer": option_ids(app, qid)["False"]})  # wrong
+    candidate.post(f"/exam/{token}/submit")
+    found = sections(examiner_client.get(f"/results/{attempt_id(query)}").get_data(as_text=True))
+    assert found[position] == RED
+
+
 def test_candidates_never_see_the_highlight(app, examiner_client, exam, query):
     token, candidate = exam(ALL_RIGHT)
     examiner_client.post(f"/results/{attempt_id(query)}/release")
     body = candidate.get(f"/exam/{token}").get_data(as_text=True)
     assert "full-marks" not in body and "#e0f4e0" not in body
+    assert "incorrect" not in body and "#fde4e4" not in body and "Not fully correct" not in body
 
 
 @pytest.fixture

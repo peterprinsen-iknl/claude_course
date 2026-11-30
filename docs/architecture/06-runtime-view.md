@@ -157,7 +157,7 @@ sequenceDiagram
 
 Related routes: `/results/<attempt_id>/questions/<item_id>/override/remove`, `/results/<attempt_id>/unrelease`, `/results` (overview) and `/results.csv` (export). Overriding after release requires the `confirm_released` checkbox.
 
-The review page marks every question whose final score equals its maximum score with the CSS class `full-marks` (light green background and the label "Full marks" in `result_review.html`, spec 009). The final score includes overrides, so the highlight follows them. Candidates never see it.
+The review page colours every question: with the CSS class `full-marks` (light green, label "Full marks") when its final score equals its maximum score (spec 009), otherwise with `incorrect` (light red, label "Not fully correct"; spec 010), so there is no uncoloured question. Both are set in `result_review.html`. The final score includes overrides, so the colour follows them. Candidates never see it.
 
 ## Scenario 6: First start with default questions
 
