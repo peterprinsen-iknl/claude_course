@@ -34,7 +34,7 @@ New referees of the Nederlandse Gewichthefbond need to be examined remotely on t
 
 ### 1.2 Goal
 
-A candidate opens their link, reads the instructions, starts the exam, answers multiple-choice and open (number series) questions without a time limit, has every answer saved automatically, can resume later, and submits the exam with a confirmation.
+A candidate opens their link, reads the instructions, starts the exam, answers multiple-choice, true/false and open (number series) questions without a time limit, has every answer saved automatically, can resume later, and submits the exam with a confirmation.
 
 ### 1.3 Non-Goals
 
@@ -58,7 +58,7 @@ A candidate opens their link, reads the instructions, starts the exam, answers m
 ### US-009: Answer questions
 
 **As a** candidate,
-**I want** to answer multiple-choice and open questions without a time limit,
+**I want** to answer multiple-choice, true/false and open questions without a time limit,
 **so that** I can answer carefully.
 
 ### US-010: Autosave and resume
@@ -79,8 +79,8 @@ A candidate opens their link, reads the instructions, starts the exam, answers m
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ---------- |
 | FR-001 | The system shall show a candidate who opens a valid link a welcome page with their name and the instructions (how it works, one attempt, no time limit, number of questions). | Must | US-008 |
 | FR-002 | The system shall start the exam only when the candidate clicks "Start exam", and set the invite status to started.                                           | Must     | US-008     |
-| FR-003 | The system shall give the candidate all current questions in a random order per candidate, with the 3 options of each multiple-choice question also shuffled; the order stays the same when the candidate returns. | Must | US-009 |
-| FR-004 | The system shall let the candidate select exactly one of the 3 options of a multiple-choice question and change that choice.                                 | Must     | US-009     |
+| FR-003 | The system shall give the candidate all current questions in a random order per candidate, with the 3 options of each multiple-choice question also shuffled (a true/false question always shows True before False); the order stays the same when the candidate returns. | Must | US-009 |
+| FR-004 | The system shall let the candidate select exactly one of the options of a multiple-choice question (3 options) or a true/false question (True or False) and change that choice.                                 | Must     | US-009     |
 | FR-005 | The system shall let the candidate enter a series of entries (whole numbers with an optional "+", e.g. 60, 65, 70+) for an open question, and flag invalid input immediately. | Must | US-009 |
 | FR-006 | The system shall not impose a time limit on the exam.                                                                                                        | Must     | US-009     |
 | FR-007 | The system shall let the candidate move freely between questions, see which questions are unanswered, and leave questions blank.                             | Must     | US-009     |

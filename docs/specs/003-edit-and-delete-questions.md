@@ -57,7 +57,7 @@ An examiner can edit and delete questions. Changes apply to exams started afterw
 
 | ID     | Requirement                                                                                                                                       | Priority | User Story |
 | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| FR-001 | The system shall let an examiner open an existing question (multiple-choice or open number series) and change its fields, applying the same validation rules as when adding (specs 001 and 002). | Must | US-003 |
+| FR-001 | The system shall let an examiner open an existing question (multiple-choice, true/false or open number series) and change its fields, applying the same validation rules as when adding (specs 001, 002 and 008). | Must | US-003 |
 | FR-002 | The system shall not allow the type of an existing question to be changed.                                                                        | Must     | US-003     |
 | FR-003 | The system shall apply a saved edit to exams started afterwards only; answers already given keep the version of the question as it was when answered, and their scores do not change. | Must | US-003 |
 | FR-004 | The system shall let an examiner delete a question after a confirmation prompt; the question disappears from the question bank and from exams started afterwards. | Must | US-003 |

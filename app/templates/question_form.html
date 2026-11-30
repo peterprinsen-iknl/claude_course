@@ -17,12 +17,19 @@
     {% if mode == 'edit' %}<input type="hidden" name="base_version" value="{{ base_version }}">{% endif %}
     {% if errors.general %}<p class="error" role="alert">{{ errors.general }}</p>{% endif %}
 
-    <label for="question_text">Question</label>
+    <label for="question_text">{{ 'Statement' if kind == 'true-false' else 'Question' }}</label>
     <textarea id="question_text" name="question_text" rows="3" maxlength="{{ limits.question }}"
               class="{{ 'invalid' if errors.text }}">{{ form.text }}</textarea>
     {% if errors.text %}<p class="error">{{ errors.text }}</p>{% endif %}
 
-    {% if kind == 'multiple-choice' %}
+    {% if kind == 'true-false' %}
+      <fieldset style="border:0; padding:0; margin-top:1rem;">
+        <legend style="font-weight:600;">Is the statement true or false?</legend>
+        <label class="choice" style="font-weight:normal;"><input type="radio" name="correct" value="true" {{ 'checked' if form.correct == 'true' }}> True</label>
+        <label class="choice" style="font-weight:normal;"><input type="radio" name="correct" value="false" {{ 'checked' if form.correct == 'false' }}> False</label>
+        {% if errors.correct %}<p class="error">{{ errors.correct }}</p>{% endif %}
+      </fieldset>
+    {% elif kind == 'multiple-choice' %}
       <fieldset style="border:0; padding:0; margin-top:1rem;">
         <legend style="font-weight:600;">Answer options (mark the correct one)</legend>
         {% for i in (1, 2, 3) %}

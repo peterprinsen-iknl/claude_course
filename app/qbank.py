@@ -7,16 +7,25 @@ from .db import get_db, transaction
 from .series import OPEN_QUESTION_POINTS, format_series, parse_series
 
 MULTIPLE_CHOICE = "multiple-choice"
+TRUE_FALSE = "true-false"
 OPEN = "open-number-series"
 
 QUESTION_MAX = 500
-OPTION_MAX = 200
+OPTION_MAX = 400
 OPTION_COUNT = 3
-MULTIPLE_CHOICE_POINTS = 1
+MULTIPLE_CHOICE_POINTS = 1  # also true/false
+
+# Questions the candidate answers by choosing one option (true/false is a choice between "True" and "False").
+CHOICE_KINDS = (MULTIPLE_CHOICE, TRUE_FALSE)
+TRUE_FALSE_OPTIONS = ("True", "False")
+
+
+def is_choice(kind):
+    return kind in CHOICE_KINDS
 
 
 def max_score(kind):
-    return MULTIPLE_CHOICE_POINTS if kind == MULTIPLE_CHOICE else OPEN_QUESTION_POINTS
+    return OPEN_QUESTION_POINTS if kind == OPEN else MULTIPLE_CHOICE_POINTS
 
 
 # --- Validation: each returns ({field: message}, cleaned_value) ----------------
@@ -54,6 +63,17 @@ def validate_multiple_choice(text, options, correct):
     return errors
 
 
+def validate_true_false(text, correct):
+    """correct: "true" or "false" (or anything else, which is an error)."""
+    errors = {}
+    problem = validate_text(text)
+    if problem:
+        errors["text"] = problem
+    if correct not in ("true", "false"):
+        errors["correct"] = "Mark the statement as true or false."
+    return errors
+
+
 def validate_open(text, series_raw):
     """Returns ({field: message}, entries)."""
     errors = {}
@@ -88,6 +108,14 @@ def _insert_version(db, question_id, version, kind, text, content, created_by):
                 """INSERT INTO mc_option (id, question_id, version, text, is_correct, position)
                    VALUES (?, ?, ?, ?, ?, ?)""",
                 (str(uuid.uuid4()), question_id, version, option.strip(), int(position == correct), position),
+            )
+    elif kind == TRUE_FALSE:
+        # content: True when the statement is true. Always two options, "True" first.
+        for position, option in enumerate(TRUE_FALSE_OPTIONS, start=1):
+            db.execute(
+                """INSERT INTO mc_option (id, question_id, version, text, is_correct, position)
+                   VALUES (?, ?, ?, ?, ?, ?)""",
+                (str(uuid.uuid4()), question_id, version, option, int((position == 1) == bool(content)), position),
             )
     else:
         for position, (number, plus) in enumerate(content, start=1):
@@ -133,13 +161,15 @@ def load_version(question_id, version, db=None):
         "text": row["text"],
         "max_score": max_score(row["type"]),
     }
-    if row["type"] == MULTIPLE_CHOICE:
+    if is_choice(row["type"]):
         options = db.execute(
             "SELECT id, text, is_correct, position FROM mc_option WHERE question_id = ? AND version = ? ORDER BY position",
             (question_id, version),
         ).fetchall()
         question["options"] = [dict(o) for o in options]
         question["correct_option_id"] = next(o["id"] for o in options if o["is_correct"])
+        if row["type"] == TRUE_FALSE:
+            question["correct_value"] = bool(next(o["is_correct"] for o in options if o["position"] == 1))
     else:
         entries = db.execute(
             "SELECT number, has_plus FROM series_entry WHERE question_id = ? AND version = ? ORDER BY position",
@@ -182,6 +212,8 @@ class VersionConflict(Exception):
 
 def content_of(question):
     """Comparable content of a loaded question: what an edit may change."""
+    if question["kind"] == TRUE_FALSE:
+        return (question["text"], question["correct_value"])
     if question["kind"] == MULTIPLE_CHOICE:
         texts = [o["text"] for o in question["options"]]
         correct = next(o["position"] for o in question["options"] if o["is_correct"])
@@ -208,6 +240,8 @@ def update_question(question_id, base_version, text, content, edited_by):
         if row["type"] == MULTIPLE_CHOICE:
             options, correct = content
             new_content = (text.strip(), [o.strip() for o in options], correct)
+        elif row["type"] == TRUE_FALSE:
+            new_content = (text.strip(), bool(content))
         else:
             new_content = (text.strip(), list(content))
         if new_content == content_of(current):

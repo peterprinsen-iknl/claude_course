@@ -2,7 +2,7 @@ import sqlite3
 
 from flask import current_app, g
 
-from .migrations import MIGRATIONS
+from .migrations import MIGRATIONS, NO_FOREIGN_KEYS
 
 
 def get_db():
@@ -40,7 +40,17 @@ def init_db():
     db = get_db()
     applied = db.execute("PRAGMA user_version").fetchone()[0]
     for number, script in enumerate(MIGRATIONS[applied:], start=applied + 1):
-        db.executescript(f"BEGIN;\n{script}\nPRAGMA user_version = {number};\nCOMMIT;")
+        rebuilds_tables = number in NO_FOREIGN_KEYS
+        if rebuilds_tables:
+            db.execute("PRAGMA foreign_keys = OFF")  # cannot be changed inside a transaction
+        try:
+            db.executescript(f"BEGIN;\n{script}\nPRAGMA user_version = {number};\nCOMMIT;")
+        finally:
+            if rebuilds_tables:
+                broken = db.execute("PRAGMA foreign_key_check").fetchall()
+                db.execute("PRAGMA foreign_keys = ON")
+                if broken:
+                    raise RuntimeError(f"Migration {number} left {len(broken)} broken foreign key(s).")
 
 
 def init_app(app):

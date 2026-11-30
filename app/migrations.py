@@ -204,4 +204,40 @@ CREATE TABLE question_score (
 );
 """
 
-MIGRATIONS = [M1, M2, M3, M4, M5, M6]
+# 7: spec 008 + spec 001 change - true/false questions, answer options up to 400 characters.
+# SQLite cannot change a CHECK constraint, so both tables are rebuilt (the documented procedure:
+# create new, copy, drop old, rename). Runs with foreign keys off, see NO_FOREIGN_KEYS.
+M7 = """
+CREATE TABLE question_new (
+    id              TEXT PRIMARY KEY,
+    type            TEXT NOT NULL CHECK (type IN ('multiple-choice', 'true-false', 'open-number-series')),
+    current_version INTEGER NOT NULL CHECK (current_version >= 1),
+    created_at      TEXT NOT NULL,
+    created_by      TEXT NOT NULL REFERENCES examiner (id),
+    deleted_at      TEXT
+);
+INSERT INTO question_new (id, type, current_version, created_at, created_by, deleted_at)
+SELECT id, type, current_version, created_at, created_by, deleted_at FROM question;
+DROP TABLE question;
+ALTER TABLE question_new RENAME TO question;
+
+CREATE TABLE mc_option_new (
+    id          TEXT PRIMARY KEY,
+    question_id TEXT NOT NULL,
+    version     INTEGER NOT NULL,
+    text        TEXT NOT NULL CHECK (length(trim(text)) > 0 AND length(text) <= 400),
+    is_correct  INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+    position    INTEGER NOT NULL CHECK (position BETWEEN 1 AND 3),
+    FOREIGN KEY (question_id, version) REFERENCES question_version (question_id, version),
+    UNIQUE (question_id, version, position),
+    UNIQUE (question_id, version, text)
+);
+INSERT INTO mc_option_new (id, question_id, version, text, is_correct, position)
+SELECT id, question_id, version, text, is_correct, position FROM mc_option;
+DROP TABLE mc_option;
+ALTER TABLE mc_option_new RENAME TO mc_option;
+"""
+
+NO_FOREIGN_KEYS = {7}  # migration numbers that must run with PRAGMA foreign_keys = OFF
+
+MIGRATIONS = [M1, M2, M3, M4, M5, M6, M7]

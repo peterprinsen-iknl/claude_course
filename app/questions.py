@@ -10,7 +10,7 @@ from .security import consume_form_token, issue_form_token, peek_form_token
 
 bp = Blueprint("questions", __name__)
 
-TITLES = {qbank.MULTIPLE_CHOICE: "multiple-choice", qbank.OPEN: "open"}
+TITLES = {qbank.MULTIPLE_CHOICE: "multiple-choice", qbank.TRUE_FALSE: "true/false", qbank.OPEN: "open"}
 
 
 def limits():
@@ -43,6 +43,8 @@ def read_form(request_form):
 
 def validate_form(kind, form):
     """Returns (errors, content) for the submitted fields of the given question type."""
+    if kind == qbank.TRUE_FALSE:
+        return qbank.validate_true_false(form["text"], form["correct"]), form["correct"] == "true"
     if kind == qbank.MULTIPLE_CHOICE:
         correct = qbank.parse_correct(form["correct"])
         return qbank.validate_multiple_choice(form["text"], form["options"], correct), (form["options"], correct)
@@ -65,6 +67,12 @@ def new_multiple_choice():
     return _add(qbank.MULTIPLE_CHOICE)
 
 
+@bp.route("/questions/true-false/new", methods=["GET", "POST"])
+@examiner_required
+def new_true_false():
+    return _add(qbank.TRUE_FALSE)
+
+
 @bp.route("/questions/open/new", methods=["GET", "POST"])
 @examiner_required
 def new_open():
@@ -73,7 +81,11 @@ def new_open():
 
 def _add(kind):
     token_name = f"question_{kind}"
-    endpoint = "questions.new_multiple_choice" if kind == qbank.MULTIPLE_CHOICE else "questions.new_open"
+    endpoint = {
+        qbank.MULTIPLE_CHOICE: "questions.new_multiple_choice",
+        qbank.TRUE_FALSE: "questions.new_true_false",
+        qbank.OPEN: "questions.new_open",
+    }[kind]
 
     if request.method == "GET":
         # One-time token so a double submit creates a single question.
@@ -105,6 +117,8 @@ def _add(kind):
 
 
 def form_from_question(question):
+    if question["kind"] == qbank.TRUE_FALSE:
+        return {"text": question["text"], "correct": "true" if question["correct_value"] else "false"}
     if question["kind"] == qbank.MULTIPLE_CHOICE:
         correct = next(o["position"] for o in question["options"] if o["is_correct"])
         return {"text": question["text"], "options": [o["text"] for o in question["options"]], "correct": str(correct)}

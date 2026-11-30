@@ -112,9 +112,13 @@ def test_question_text_at_limit_is_accepted(client):
 
 
 def test_option_over_limit_is_rejected(client):
-    response = submit(client, options=("A", "B", "x" * 201))
+    response = submit(client, options=("A", "B", "x" * 401))
     assert response.status_code == 400
-    assert "at most 200 characters" in response.get_data(as_text=True)
+    assert "at most 400 characters" in response.get_data(as_text=True)
+
+
+def test_option_at_limit_is_accepted(client):
+    assert submit(client, options=("A", "B", "x" * 400)).status_code == 302
 
 
 # EC-3: whitespace only counts as empty

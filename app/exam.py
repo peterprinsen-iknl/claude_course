@@ -84,7 +84,7 @@ def candidate_view(row):
     """The question as the candidate sees it: no correct answers, options in the candidate's order."""
     question = qbank.load_version(row["question_id"], row["question_version"])
     view = {"kind": question["kind"], "text": question["text"]}
-    if question["kind"] == qbank.MULTIPLE_CHOICE:
+    if qbank.is_choice(question["kind"]):
         by_id = {o["id"]: o for o in question["options"]}
         view["options"] = [
             {"id": option_id, "text": by_id[option_id]["text"], "selected": option_id == row["selected_option_id"]}
@@ -152,15 +152,16 @@ def start(token):
             shuffler.shuffle(order)
             for position, question in enumerate(order, start=1):
                 option_order = None
-                if question["type"] == qbank.MULTIPLE_CHOICE:
+                if qbank.is_choice(question["type"]):
                     ids = [
                         r["id"]
                         for r in db.execute(
-                            "SELECT id FROM mc_option WHERE question_id = ? AND version = ?",
+                            "SELECT id FROM mc_option WHERE question_id = ? AND version = ? ORDER BY position",
                             (question["id"], question["current_version"]),
                         )
                     ]
-                    shuffler.shuffle(ids)
+                    if question["type"] == qbank.MULTIPLE_CHOICE:
+                        shuffler.shuffle(ids)  # true/false keeps "True" before "False"
                     option_order = json.dumps(ids)
                 db.execute(
                     """INSERT INTO attempt_question (id, attempt_id, question_id, question_version, position, option_order)
@@ -216,7 +217,7 @@ def _validate_and_store(db, row, form):
     An empty answer clears the question (it counts as unanswered).
     """
     question = qbank.load_version(row["question_id"], row["question_version"], db)
-    if question["kind"] == qbank.MULTIPLE_CHOICE:
+    if qbank.is_choice(question["kind"]):
         chosen = form.get("answer", "")
         if not chosen:
             db.execute("DELETE FROM answer WHERE attempt_question_id = ?", (row["id"],))

@@ -59,7 +59,7 @@ An examiner can create a multiple-choice question consisting of question text, e
 
 | ID     | Requirement                                                                                                  | Priority | User Story |
 | ------ | ------------------------------------------------------------------------------------------------------------ | -------- | ---------- |
-| FR-001 | The system shall let an examiner enter question text (max 500 characters) and exactly 3 answer options (max 200 characters each). | Must     | US-001     |
+| FR-001 | The system shall let an examiner enter question text (max 500 characters) and exactly 3 answer options (max 400 characters each). | Must     | US-001     |
 | FR-002 | The system shall require the examiner to mark exactly one option as correct.                                 | Must     | US-001     |
 | FR-003 | The system shall reject saving when the question text or any option is empty, and show which field is missing. | Must   | US-001     |
 | FR-004 | The system shall store the saved question as a multiple-choice question, available for later use in an exam. | Must     | US-001     |
@@ -144,7 +144,7 @@ One of the answers offered for a multiple-choice question.
 | ---------- | ------- | --------------------------------- | ---------------------------- |
 | id         | UUID    | PK, generated                     |                              |
 | questionId | UUID    | required, references Question     |                              |
-| text       | string  | required, max 200 chars, not blank | Shown to candidates         |
+| text       | string  | required, max 400 chars, not blank | Shown to candidates         |
 | isCorrect  | boolean | required                          | True for exactly one option per question |
 | position   | integer | required, 1-3                     | Display order                |
 

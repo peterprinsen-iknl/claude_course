@@ -16,9 +16,9 @@
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <h1 style="font-size:1.3rem">{{ question.text }}</h1>
 
-  {% if question.kind == 'multiple-choice' %}
+  {% if question.kind in ('multiple-choice', 'true-false') %}
     <fieldset style="border:0; padding:0;">
-      <legend class="muted">Choose one answer</legend>
+      <legend class="muted">{{ "Choose true or false" if question.kind == "true-false" else "Choose one answer" }}</legend>
       {% for option in question.options %}
         <label class="choice">
           <input type="radio" name="answer" value="{{ option.id }}" {{ 'checked' if option.selected }}>

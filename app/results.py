@@ -197,7 +197,7 @@ def review_items(db, attempt_id):
     items = []
     for row in rows:
         question = qbank.load_version(row["question_id"], row["question_version"], db)
-        if question["kind"] == qbank.MULTIPLE_CHOICE:
+        if qbank.is_choice(question["kind"]):
             by_id = {o["id"]: o["text"] for o in question["options"]}
             given = by_id.get(row["selected_option_id"], "")
             correct = by_id[question["correct_option_id"]]

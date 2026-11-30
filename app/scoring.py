@@ -25,7 +25,7 @@ def score_attempt(db, attempt_id):
     for row in rows:
         # Always the version the candidate was given, even if the question was edited or deleted since.
         question = qbank.load_version(row["question_id"], row["question_version"], db)
-        if question["kind"] == qbank.MULTIPLE_CHOICE:
+        if qbank.is_choice(question["kind"]):
             score = int(row["selected_option_id"] == question["correct_option_id"])
         else:
             score = score_open_answer(question["series"], answer_entries(row["entries"]))

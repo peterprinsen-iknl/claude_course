@@ -34,7 +34,7 @@ Once candidates have submitted the TCRR exam (spec 005), someone has to score it
 
 ### 1.2 Goal
 
-Submitted exams are scored automatically (multiple-choice and open number-series questions). The examiner can review every attempt, override individual question scores with a note, see all candidates' results in one overview, and release the result to the candidate. A candidate passes with a total of at least 80%.
+Submitted exams are scored automatically (multiple-choice, true/false and open number-series questions). The examiner can review every attempt, override individual question scores with a note, see all candidates' results in one overview, and release the result to the candidate. A candidate passes with a total of at least 80%.
 
 ### 1.3 Non-Goals
 
@@ -48,10 +48,10 @@ Submitted exams are scored automatically (multiple-choice and open number-series
 
 ## 2. User Stories
 
-### US-012: Automatic grading of multiple-choice answers
+### US-012: Automatic grading of multiple-choice and true/false answers
 
 **As an** examiner,
-**I want** multiple-choice answers to be graded automatically,
+**I want** multiple-choice and true/false answers to be graded automatically,
 **so that** I do not have to mark them by hand.
 
 ### US-013: Automatic scoring of open answers
@@ -88,7 +88,7 @@ Submitted exams are scored automatically (multiple-choice and open number-series
 
 | ID     | Requirement                                                                                                                                              | Priority | User Story     |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------- |
-| FR-001 | The system shall score each multiple-choice answer automatically on submit: 1 point if the selected option is correct, otherwise 0 (a blank answer scores 0). | Must | US-012         |
+| FR-001 | The system shall score each multiple-choice and true/false answer automatically on submit: 1 point if the selected option is correct, otherwise 0 (a blank answer scores 0). | Must | US-012         |
 | FR-002 | The system shall score each open answer automatically on submit as 4 points minus 1 point per error (wrong, missing or extra entry; order ignored; never below 0), as defined in spec 002. | Must | US-013 |
 | FR-003 | The system shall score each answer against the question version the candidate was given (specs 003 and 005).                                              | Must     | US-012, US-013 |
 | FR-004 | The system shall calculate the exam total as the sum of the question scores, the maximum possible total, and the percentage (total / maximum).             | Must     | US-012, US-013 |
@@ -299,7 +299,7 @@ The score of one answered question in an attempt.
 | ----------------- | -------- | --------------------------------------------- | ---------------------------------------------- |
 | id                | UUID     | PK, generated                                 |                                                |
 | attemptQuestionId | UUID     | required, unique, references AttemptQuestion  | One score per question in the attempt          |
-| maxScore          | integer  | required, >= 1                                | 1 for multiple-choice; 4 for open              |
+| maxScore          | integer  | required, >= 1                                | 1 for multiple-choice and true/false; 4 for open |
 | automaticScore    | integer  | required, 0..maxScore, immutable              | Calculated on submit                           |
 | overrideScore     | integer  | optional, 0..maxScore                         | Set by an examiner                             |
 | overrideNote      | string   | required when overrideScore is set, max 1000 chars | Reason for the override                  |
@@ -321,7 +321,7 @@ The **final score** of a question is `overrideScore` if present, otherwise `auto
 - **Automatic score is immutable**: Overriding never changes the automatic score.
 - **Override needs a note**: An override score is only valid together with a note.
 - **Score range**: A final question score is always between 0 and the question's maximum.
-- **Fixed weights**: A multiple-choice question has a maximum score of 1; an open question has a maximum score of 4.
+- **Fixed weights**: A multiple-choice or true/false question has a maximum score of 1; an open question has a maximum score of 4.
 - **Derived totals**: total, maxTotal, percentage and passed always follow from the final question scores.
 - **Only submitted attempts are scored**: Attempts that are not submitted have no result.
 - **No release without a result**: Only a submitted attempt can be released.

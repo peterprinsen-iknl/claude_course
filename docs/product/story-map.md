@@ -19,6 +19,7 @@ Two equal users: the examiner (federation administrator) who builds the exam, gr
 | --- | --------------------------------------------------------------------------------------------- |
 | 001 | As an examiner, I can add a multiple-choice question with one correct answer.                 |
 | 002 | As an examiner, I can add an open question together with a model answer.                      |
+| 020 | As an examiner, I can add a true/false question with the correct answer.                      |
 | 003 | As an examiner, I can edit and delete questions.                                              |
 
 ### Manage candidate access
@@ -31,14 +32,14 @@ Two equal users: the examiner (federation administrator) who builds the exam, gr
 | #   | Story                                                                                         |
 | --- | --------------------------------------------------------------------------------------------- |
 | 008 | As a candidate, I can open my link and read the exam instructions before starting.            |
-| 009 | As a candidate, I can answer multiple-choice and open questions, without a time limit.        |
+| 009 | As a candidate, I can answer multiple-choice, true/false and open questions, without a time limit. |
 | 010 | As a candidate, my answers are autosaved so I can resume after losing connection.             |
 | 011 | As a candidate, I can submit my exam and see a confirmation.                                  |
 
 ### Review scores
 | #   | Story                                                                                         |
 | --- | --------------------------------------------------------------------------------------------- |
-| 012 | As an examiner, multiple-choice answers are graded automatically.                             |
+| 012 | As an examiner, multiple-choice and true/false answers are graded automatically.                |
 | 013 | As an examiner, open number-series answers are scored automatically against the correct series. |
 | 014 | As an examiner, I can override any score and add a note explaining why.                       |
 | 015 | As an examiner, I can see an overview of all candidates' scores, with filter, sort and CSV export. |
