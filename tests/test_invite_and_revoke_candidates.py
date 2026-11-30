@@ -216,3 +216,33 @@ def test_database_allows_one_active_invite_per_address(app, invite, query):
             """INSERT INTO invite (id, candidate_name, candidate_email, token, status, created_by, created_at)
                SELECT 'x', 'Dup', candidate_email, 'othertoken', 'invited', created_by, created_at FROM invite"""
         )
+
+
+# SC-013 (FR-014)
+def test_the_list_shows_the_emailed_link_and_it_opens_the_welcome_page(client, examiner_client, invite, invite_id, outbox, query):
+    link = invite()
+    page = examiner_client.get("/invites").get_data(as_text=True)
+    assert f'value="http://exam.test{link}"' in page and f'href="http://exam.test{link}"' in page
+    assert path_of(link_in(outbox[0])) == link  # the link in the list is the one in the email
+
+    assert "Welcome, Jan de Vries" in client.get(link).get_data(as_text=True)
+    assert query("SELECT status FROM invite") == [("invited",)]  # looking at the welcome page starts nothing
+
+    examiner_client.post(f"/invites/{invite_id()}/revoke")
+    assert link not in examiner_client.get("/invites").get_data(as_text=True)
+
+
+def test_started_invites_show_their_link_but_submitted_ones_do_not(examiner_client, invite, query):
+    link = invite("A One", "a@example.com")
+    other = invite("B Two", "b@example.com")
+    query("UPDATE invite SET status = 'started' WHERE candidate_email = 'a@example.com'")
+    query("UPDATE invite SET status = 'submitted' WHERE candidate_email = 'b@example.com'")
+    page = examiner_client.get("/invites").get_data(as_text=True)
+    assert link in page and other not in page
+
+
+def test_only_examiners_see_the_links(app, invite):
+    link = invite()
+    anonymous = app.test_client()
+    response = anonymous.get("/invites")
+    assert response.status_code == 302 and link not in response.get_data(as_text=True)

@@ -76,6 +76,7 @@ An examiner can invite a candidate by email. The candidate receives a unique lin
 | FR-011 | The system shall keep the answers already given when an invite is revoked after the candidate started, and stop further answering. | Must | US-007 |
 | FR-012 | The system shall not allow revoking an invite whose exam has been submitted; the result stays.                           | Must     | US-007     |
 | FR-013 | The system shall make inviting and revoking available to examiners only.                                                 | Must     | US-005, US-007 |
+| FR-014 | The system shall show the examiner the personal exam link of every active invite (invited or started) in the invite list, so the link can be opened or copied for testing; revoked and submitted invites show no link. | Should | US-005 |
 
 ## 4. Acceptance Scenarios
 
@@ -183,6 +184,17 @@ When I try to invite someone or revoke an invite
 Then I am denied access
 ```
 
+### SC-013: The examiner can see and open the link (FR-014)
+
+```gherkin
+Given I have invited "jan@example.com"
+When I open the invite list
+Then I see the same personal link that was emailed to Jan
+  And opening it shows Jan's welcome page
+When I revoke the invite
+Then the list no longer shows a link for it
+```
+
 ## 5. Domain Model
 
 ### 5.1 Entities
@@ -227,7 +239,7 @@ Gives one named candidate one attempt at the exam.
 | NFR-002 | Security    | Only authenticated examiners may invite, resend and revoke.                                          |
 | NFR-003 | Security    | A revoked link stops giving access immediately (no later than the candidate's next request).         |
 | NFR-004 | Performance | Sending an invite is confirmed to the examiner in under 2 seconds at p95 (email delivery may follow).|
-| NFR-005 | Privacy     | Candidate name and email are visible to examiners only.                                              |
+| NFR-005 | Privacy     | Candidate name, email and personal link are visible to examiners only.                               |
 
 ## 7. Edge Cases and Error Scenarios
 

@@ -35,11 +35,15 @@ def send_invite_email(name, email, token):
 @examiner_required
 def invite_list():
     invites = get_db().execute(
-        """SELECT i.id, i.candidate_name, i.candidate_email, i.status, i.created_at, e.name AS created_by_name
+        """SELECT i.id, i.candidate_name, i.candidate_email, i.token, i.status, i.created_at, e.name AS created_by_name
              FROM invite i JOIN examiner e ON e.id = i.created_by
             ORDER BY i.created_at DESC, i.id"""
     ).fetchall()
-    return render_template("invites.html", invites=invites)
+    # The personal link of an active invite, so an examiner can open it to test the candidate's view.
+    links = {
+        i["id"]: external_url("exam.welcome", token=i["token"]) for i in invites if i["status"] in ACTIVE
+    }
+    return render_template("invites.html", invites=invites, links=links)
 
 
 @bp.route("/invites/new", methods=["GET", "POST"])
@@ -83,7 +87,7 @@ def invite_new():
 
     try:
         send_invite_email(form["name"].strip(), email, token)
-        flash(f"Invite sent to {email}.", "success")
+        flash(f"Invite sent to {email}. Its personal link is shown in the list, so you can open it to test.", "success")
     except MailError:
         flash(
             "The invite was created, but the email could not be sent. Use 'Resend email' in the list to try again.",

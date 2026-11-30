@@ -5,13 +5,20 @@
 <p><a href="{{ url_for('invites.invite_new') }}">Invite a candidate</a></p>
 {% if invites %}
 <table>
-  <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Invited by</th><th></th></tr></thead>
+  <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Link</th><th>Invited by</th><th></th></tr></thead>
   <tbody>
   {% for i in invites %}
     <tr>
       <td>{{ i.candidate_name }}</td>
       <td>{{ i.candidate_email }}</td>
       <td>{{ i.status }}</td>
+      <td>
+        {% if links.get(i.id) %}
+          <a href="{{ links[i.id] }}">Open</a>
+          <input type="text" readonly value="{{ links[i.id] }}" aria-label="Personal link of {{ i.candidate_name }}"
+                 onfocus="this.select()" style="width:16rem; font-size:.8rem;">
+        {% endif %}
+      </td>
       <td>{{ i.created_by_name }}</td>
       <td>
         {% if i.status in ('invited', 'started') %}
