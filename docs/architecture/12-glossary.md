@@ -19,6 +19,7 @@ Terms are in alphabetical order. "Where" points to the place in the repository w
 | Examiner | A logged-in user who manages questions, invites and results; role value `examiner`. | `app/auth.py` (`examiner_required`), table `examiner` |
 | Form token | One-time token in a form that prevents double submission. | `issue_form_token`, `consume_form_token` in `app/security.py` |
 | Import account | Service account "Question import" (`question-import@invalid`) credited for imported questions by default. | `app/importer.py` |
+| Full marks | A question whose final score equals its maximum score; highlighted in light green on the review page. | `app/templates/result_review.html` (`full-marks`), spec 009 |
 | Invite | A personal exam link for one candidate (name, email, token) with status `invited`, `started`, `submitted` or `revoked`; at most one active invite per email. | table `invite`, `app/invites.py` |
 | Lockout | Temporary block of login after 5 failed attempts within 15 minutes, lasting 15 minutes. | `LOCKOUT_*` in `app/auth.py`, table `login_throttle` |
 | Maximum score | Points a question can earn: 1 for multiple-choice and true/false, 4 for open questions. | `max_score` in `app/qbank.py`, `question_score.max_score` |

@@ -130,7 +130,7 @@ Purpose: compute scores at submit and let examiners review, adjust and release r
 | Item | Detail |
 | ---- | ------ |
 | `scoring` | `score_attempt(db, attempt_id)` writes one `question_score` per attempt question (against the stored version) and an `attempt_result` row; `summarize` and `attempt_totals` compute totals and pass/fail; `PASS_PERCENT = 80`, fixed, compared without rounding. |
-| `results` routes | `GET /results` (`overview`, filter and sort), `GET /results.csv` (`export`, `csv_safe`), `GET /results/<attempt_id>` (`review`), `POST .../questions/<item_id>/override` and `.../override/remove`, `POST .../release` and `.../unrelease`. |
+| `results` routes | `GET /results` (`overview`, filter and sort), `GET /results.csv` (`export`, `csv_safe`), `GET /results/<attempt_id>` (`review`; questions whose final score equals the maximum get the CSS class `full-marks` in `result_review.html`, spec 009), `POST .../questions/<item_id>/override` and `.../override/remove`, `POST .../release` and `.../unrelease`. |
 | Tables | `question_score` (`automatic_score`, `override_score`), `attempt_result`. |
 | Interfaces | `scoring` is called by `exam` (at submit) and `results` (totals); `results` is examiner-only. |
 

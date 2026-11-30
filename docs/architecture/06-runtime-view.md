@@ -157,6 +157,8 @@ sequenceDiagram
 
 Related routes: `/results/<attempt_id>/questions/<item_id>/override/remove`, `/results/<attempt_id>/unrelease`, `/results` (overview) and `/results.csv` (export). Overriding after release requires the `confirm_released` checkbox.
 
+The review page marks every question whose final score equals its maximum score with the CSS class `full-marks` (light green background and the label "Full marks" in `result_review.html`, spec 009). The final score includes overrides, so the highlight follows them. Candidates never see it.
+
 ## Scenario 6: First start with default questions
 
 Sources: `app/__init__.py`, `app/db.py` (`init_app`, `init_db`), `app/seed.py`, `app/importer.py`.
