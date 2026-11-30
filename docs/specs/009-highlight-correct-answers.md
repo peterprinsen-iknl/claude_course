@@ -58,7 +58,7 @@ On the review page, every question the candidate answered fully correctly has a 
 | ID     | Requirement                                                                                                                            | Priority | User Story |
 | ------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
 | FR-001 | The system shall show every question of an attempt on the review page with a light green background when its final score equals its maximum score. | Must | US-021 |
-| FR-002 | The system shall not highlight a question whose final score is below its maximum green: wrong, partly correct and unanswered questions are not green. (Since spec 010 they are light red instead of keeping the normal background.) | Must | US-021 |
+| FR-002 | The system shall not colour a question green when its final score is below its maximum (wrong, partly correct and unanswered questions; since spec 010 they are light red). | Must | US-021 |
 | FR-003 | The system shall base the highlight on the final score, so an override that raises a question to full marks highlights it and an override that lowers it removes the highlight. | Must | US-021 |
 | FR-004 | The system shall apply the highlight to every question type (multiple-choice, true/false and open).                                    | Must     | US-021     |
 | FR-005 | The system shall not rely on colour alone: a highlighted question also shows the text "Full marks".                                     | Should   | US-021     |
@@ -81,8 +81,9 @@ Then those three questions have a light green background
 Given a candidate answered one question wrongly, scored 3 of 4 on an open question and left a third question blank
 When I open the review page
 Then none of those three questions has a green background
-  # Since spec 010 all three are light red
 ```
+
+Since spec 010 all three are light red.
 
 ### SC-003: Overrides change the highlight (FR-003)
 

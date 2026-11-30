@@ -462,14 +462,14 @@ def test_wrong_and_blank_questions_are_red_with_a_label(app, examiner_client, ex
     assert found[position_in_review(query, bank, "mc1", aid)] == RED  # wrong
     assert found[position_in_review(query, bank, "mc3", aid)] == RED  # blank
     assert found[position_in_review(query, bank, "mc2", aid)] == GREEN
-    assert page.count("Not fully correct</p>") == 5  # the label does not rely on colour alone
+    assert page.count("Not fully correct</p>") == list(found.values()).count(RED)  # the label does not rely on colour alone
     assert "#fde4e4" in page  # the light red
 
 
 def test_partly_correct_open_questions_are_red(app, examiner_client, exam, bank, query):
     exam({"open": "7391"})  # one entry missing: 3 of 4 points
     aid = attempt_id(query)
-    assert scores(query) and any(row[1] == 4 and row[2] == 3 for row in scores(query))
+    assert any(row[1] == 4 and row[2] == 3 for row in scores(query))
     found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
     assert found[position_in_review(query, bank, "open", aid)] == RED
 
@@ -542,7 +542,7 @@ def test_candidates_never_see_the_highlight(app, examiner_client, exam, query):
     examiner_client.post(f"/results/{attempt_id(query)}/release")
     body = candidate.get(f"/exam/{token}").get_data(as_text=True)
     assert "full-marks" not in body and "#e0f4e0" not in body
-    assert "incorrect" not in body and "#fde4e4" not in body and "Not fully correct" not in body
+    assert "question-result" not in body and "#fde4e4" not in body and "Not fully correct" not in body
 
 
 @pytest.fixture

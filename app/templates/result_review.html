@@ -36,9 +36,10 @@
 </p>
 
 {% for item in items %}
-<section class="question-result {{ 'full-marks' if item.final == item.max_score else 'incorrect' }}" data-position="{{ item.position }}">
+{% set full = item.final == item.max_score %}
+<section class="question-result {{ 'full-marks' if full else 'incorrect' }}" data-position="{{ item.position }}">
   <h2 style="font-size:1.1rem">Question {{ item.position }}: {{ item.text }}</h2>
-  {% if item.final == item.max_score %}<p class="full-marks-label">&#10003; Full marks</p>{% else %}<p class="incorrect-label">&#10007; Not fully correct</p>{% endif %}
+  {% if full %}<p class="full-marks-label">&#10003; Full marks</p>{% else %}<p class="incorrect-label">&#10007; Not fully correct</p>{% endif %}
   <table>
     <tr><th scope="row">Candidate's answer</th><td>{{ item.given if item.given else '(no answer)' }}</td></tr>
     <tr><th scope="row">Correct answer</th><td>{{ item.correct }}</td></tr>
