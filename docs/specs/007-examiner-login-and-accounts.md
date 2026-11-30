@@ -21,7 +21,7 @@
 | --------------- | -------------------------------------------------------- |
 | Feature ID      | 007                                                      |
 | Stories         | 018, 019                                                 |
-| Status          | Draft                                                    |
+| Status          | Implemented                                                    |
 | Author          | peterprinsen                                             |
 | Created         | 2026-11-30                                               |
 | Last updated    | 2026-11-30                                               |

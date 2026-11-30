@@ -23,7 +23,6 @@ Ordered by priority.
 
 | Item | Description | Effort | Priority |
 | ---- | ----------- | ------ | -------- |
-| Specs still "Draft" | Specs 001 to 007 have status `Draft` in their header although the code is implemented (commits "Implement spec 003/005/006"). Only spec 008 says `Implemented`. | Low | Medium |
 | Open spec questions | Spec 002 question 1 (story 013 assumes manual grading while open questions are scored automatically; the story map already says automatic, so this one is effectively resolved) and question 2, and spec 004 question 2 are Open with no resolution. Spec 001 question 1 and spec 004 question 1 are closed. Other specs were only grepped for open rows in the `| Open |` format. | Low | Medium |
 | Override removal loses the audit trail | Spec 006 NFR-006 says an override cannot be removed silently. `results.remove_override` clears `override_score`, `override_note`, `overridden_by` and `overridden_at`; only a flash message remains. | Medium | Low |
 | Default question seeding is not atomic | `seed.seed_default_questions` calls `importer.apply_plan`, which commits one transaction per question, and writes the `app_setting` marker afterwards. A crash in between leaves a partial set; the next start fills the gap because the import skips questions that already exist. | Low | Low |
