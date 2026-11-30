@@ -153,7 +153,8 @@ def add_open(app, examiner):
 
 @pytest.fixture
 def make_invite(app, examiner):
-    def make(token="tok-" + uuid.uuid4().hex, name="Jan de Vries", email=None, status="invited"):
+    def make(token=None, name="Jan de Vries", email=None, status="invited"):
+        token = token or "tok-" + uuid.uuid4().hex
         email = email or f"{uuid.uuid4().hex[:8]}@example.com"
         with app.app_context():
             get_db().execute(

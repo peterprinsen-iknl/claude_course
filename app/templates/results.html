@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Results</h1>
+<p class="muted">Pass mark: 80%. Candidates only see their result after you release it.</p>
+
+<form method="get" style="display:flex; gap:1rem; flex-wrap:wrap; align-items:end;">
+  <label>Status
+    <select name="status">
+      <option value="">All</option>
+      {% for s in statuses %}<option value="{{ s }}" {{ 'selected' if filters.status == s }}>{{ s }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Result
+    <select name="outcome">
+      <option value="">All</option>
+      <option value="passed" {{ 'selected' if filters.outcome == 'passed' }}>Passed</option>
+      <option value="failed" {{ 'selected' if filters.outcome == 'failed' }}>Failed</option>
+    </select>
+  </label>
+  <label>Released
+    <select name="released">
+      <option value="">All</option>
+      <option value="yes" {{ 'selected' if filters.released == 'yes' }}>Yes</option>
+      <option value="no" {{ 'selected' if filters.released == 'no' }}>No</option>
+    </select>
+  </label>
+  <button type="submit">Filter</button>
+  <a href="{{ export_url }}">Export to CSV</a>
+</form>
+
+{% if rows %}
+<table>
+  <thead>
+    <tr>
+      {% for h in headers %}<th><a href="{{ h.url }}">{{ h.label }}</a></th>{% endfor %}
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td>{{ r.name }}</td>
+      <td>{{ r.email }}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ total_text(r) }}</td>
+      <td>{{ r.percentage_text }}</td>
+      <td>{{ outcome_text(r) }}</td>
+      <td>{{ released_text(r) }}</td>
+      <td>{% if r.attempt_id %}<a href="{{ url_for('results.review', attempt_id=r.attempt_id) }}">Review</a>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No candidates to show.</p>
+{% endif %}
+{% endblock %}

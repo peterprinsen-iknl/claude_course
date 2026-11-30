@@ -11,7 +11,7 @@ import uuid
 
 from flask import Blueprint, flash, jsonify, redirect, render_template, request, url_for
 
-from . import clock, qbank
+from . import clock, qbank, scoring
 from .db import get_db, transaction
 from .series import format_series, parse_series
 
@@ -115,6 +115,15 @@ def welcome(token):
 
 
 def submitted_page(invite):
+    """After submitting: the result once the examiner released it, otherwise a confirmation only."""
+    db = get_db()
+    attempt = get_attempt(invite, db)
+    released = attempt and db.execute(
+        "SELECT released_at FROM attempt_result WHERE attempt_id = ?", (attempt["id"],)
+    ).fetchone()
+    if released and released["released_at"]:
+        summary = scoring.attempt_totals(db, attempt["id"])
+        return render_template("exam_result.html", invite=invite, summary=summary)
     return message_page("Exam submitted", "Your exam was submitted. The result will follow later.")
 
 
@@ -314,6 +323,7 @@ def submit(token):
             attempt = get_attempt(invite, db)
             db.execute("UPDATE exam_attempt SET submitted_at = ? WHERE id = ?", (now, attempt["id"]))
             db.execute("UPDATE invite SET status = 'submitted', submitted_at = ? WHERE id = ?", (now, invite["id"]))
+            scoring.score_attempt(db, attempt["id"])  # same transaction: submitted always means scored
         elif invite["status"] == "invited":
             return redirect(url_for("exam.welcome", token=token))
         # already submitted (double click): nothing more to do

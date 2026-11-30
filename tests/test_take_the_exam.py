@@ -183,10 +183,9 @@ def test_free_navigation_and_unanswered_markers(app, started, questions, query):
     assert f'aria-label="Question {first}, answered"' in page
     assert re.search(r'aria-label="Question \d, not answered"', page)
 
-    back = started.post(f"/exam/{TOKEN}/q/3", data={"goto": str(first)})
-    assert back.headers["Location"].endswith(f"/q/{first}")
-    assert "checked" in question_page_text(started, first) if first != 3 else True
-    assert answers(query)  # still there
+    # Going back later: the earlier answer is still there.
+    assert "checked" in question_page_text(started, first)
+    assert len(answers(query)) == 1
 
 
 # SC-009 (FR-008)

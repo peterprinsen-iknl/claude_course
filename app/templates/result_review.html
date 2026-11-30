@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Review {{ attempt.candidate_name }}{% endblock %}
+{% block content %}
+<h1>{{ attempt.candidate_name }}</h1>
+<p class="muted">{{ attempt.candidate_email }} &middot; <a href="{{ url_for('results.overview') }}">Back to the overview</a></p>
+
+<p style="font-size:1.2rem">
+  <strong>{{ summary.total }} of {{ summary.max_total }}</strong> points ({{ summary.percentage_text }}) &middot;
+  <strong>{{ 'Passed' if summary.passed else 'Failed' }}</strong> (pass mark 80%)
+</p>
+
+<p>
+  {% if released %}
+    The result is <strong>released</strong>: the candidate can see it.
+    <form method="post" action="{{ url_for('results.unrelease', attempt_id=attempt.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Withdraw release</button>
+    </form>
+  {% else %}
+    The result is <strong>not released</strong>: the candidate sees only that the exam was submitted.
+    <form method="post" action="{{ url_for('results.release', attempt_id=attempt.id) }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Release result</button>
+    </form>
+  {% endif %}
+</p>
+
+{% for item in items %}
+<section style="border-top:1px solid #ccc; margin-top:1.5rem; padding-top:.5rem;">
+  <h2 style="font-size:1.1rem">Question {{ item.position }}: {{ item.text }}</h2>
+  <table>
+    <tr><th scope="row">Candidate's answer</th><td>{{ item.given if item.given else '(no answer)' }}</td></tr>
+    <tr><th scope="row">Correct answer</th><td>{{ item.correct }}</td></tr>
+    <tr><th scope="row">Automatic score</th><td>{{ item.automatic }} of {{ item.max_score }}</td></tr>
+    <tr>
+      <th scope="row">Final score</th>
+      <td><strong>{{ item.final }} of {{ item.max_score }}</strong>
+        {% if item.override is not none %}(overridden by {{ item.overridden_by or 'a removed examiner' }}: &ldquo;{{ item.note }}&rdquo;){% endif %}</td>
+    </tr>
+  </table>
+
+  {% set messages = errors.get(item.id) %}
+  {% set values = form.get(item.id, {}) %}
+  <form method="post" action="{{ url_for('results.override', attempt_id=attempt.id, item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="revision" value="{{ item.revision }}">
+    {% if messages %}<ul class="error" role="alert">{% for m in messages %}<li>{{ m }}</li>{% endfor %}</ul>{% endif %}
+    <label for="score-{{ item.id }}">Override score (0 to {{ item.max_score }})</label>
+    <input type="number" id="score-{{ item.id }}" name="score" min="0" max="{{ item.max_score }}" style="width:8rem"
+           value="{{ values.score if values else (item.override if item.override is not none else '') }}">
+    <label for="note-{{ item.id }}">Note (required)</label>
+    <textarea id="note-{{ item.id }}" name="note" rows="2" maxlength="{{ note_max }}">{{ values.note if values else (item.note or '') }}</textarea>
+    {% if released %}
+      <label class="inline"><input type="checkbox" name="confirm_released" value="1" {{ 'checked' if values and values.confirm == '1' }}>
+        This result is released: the candidate will see the changed result.</label>
+    {% endif %}
+    <button type="submit">Save override</button>
+  </form>
+  {% if item.override is not none %}
+  <form method="post" action="{{ url_for('results.remove_override', attempt_id=attempt.id, item_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit">Remove override</button>
+  </form>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

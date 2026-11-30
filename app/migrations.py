@@ -181,4 +181,27 @@ CREATE TABLE answer (
 );
 """
 
-MIGRATIONS = [M1, M2, M3, M4, M5]
+# 6: spec 006 - scores and results
+M6 = """
+-- One row per submitted attempt. Totals are derived from question_score, never stored.
+CREATE TABLE attempt_result (
+    attempt_id  TEXT PRIMARY KEY REFERENCES exam_attempt (id),
+    released_at TEXT,
+    released_by TEXT REFERENCES examiner (id)
+);
+
+CREATE TABLE question_score (
+    id                  TEXT PRIMARY KEY,
+    attempt_question_id TEXT NOT NULL UNIQUE REFERENCES attempt_question (id),
+    max_score           INTEGER NOT NULL CHECK (max_score >= 1),
+    automatic_score     INTEGER NOT NULL CHECK (automatic_score >= 0 AND automatic_score <= max_score),
+    override_score      INTEGER CHECK (override_score IS NULL OR (override_score >= 0 AND override_score <= max_score)),
+    override_note       TEXT CHECK (override_note IS NULL OR (length(trim(override_note)) > 0 AND length(override_note) <= 1000)),
+    overridden_by       TEXT REFERENCES examiner (id),
+    overridden_at       TEXT,
+    revision            INTEGER NOT NULL DEFAULT 0,  -- optimistic locking for concurrent overrides
+    CHECK ((override_score IS NULL) = (override_note IS NULL))
+);
+"""
+
+MIGRATIONS = [M1, M2, M3, M4, M5, M6]

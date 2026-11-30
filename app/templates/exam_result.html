@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Your result{% endblock %}
+{% block content %}
+<h1>Your result</h1>
+<p>{{ invite.candidate_name }}, your exam has been graded.</p>
+<p style="font-size:1.4rem"><strong>{{ summary.total }} of {{ summary.max_total }}</strong> points ({{ summary.percentage_text }})</p>
+<p style="font-size:1.4rem"><strong>{{ 'Passed' if summary.passed else 'Failed' }}</strong></p>
+<p class="muted">You need at least 80% to pass.</p>
+{% endblock %}

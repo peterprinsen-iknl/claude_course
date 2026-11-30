@@ -351,6 +351,7 @@ The **final score** of a question is `overrideScore` if present, otherwise `auto
 | EC-8 | Name or email contains commas, quotes or line breaks                   | The CSV is still valid (fields correctly quoted)                                   |
 | EC-9 | A question the candidate answered was deleted in the question bank      | Scoring and review still work, using the stored version (spec 003)                 |
 | EC-10| Overview has no candidates                                             | Shows an empty state, not an error; export gives a CSV with only headers           |
+| EC-12| Open question left unanswered | Scores 0 points. (Applying "4 minus 1 per missing entry" to a blank answer would award points for no answer; decided during implementation, see open question 3.) |
 | EC-11| Revoked invite with partial answers (spec 004)                         | Appears in the overview with status "revoked" and no score; not scored             |
 
 ## 8. Success Criteria
@@ -389,6 +390,7 @@ The **final score** of a question is `overrideScore` if present, otherwise `auto
 | --- | --------------------------------------------------------------------------------------------------------------------- | ----- | ------ | ---------- |
 | 1   | Which spec covers examiner login and roles (FR-015)?                                                                  | Peter | Closed | Spec 007 (examiner login and accounts). |
 | 2   | Should a multiple-choice question always be worth 1 point, or may open questions weigh more by design? | Peter | Closed | Multiple-choice is worth 1 point, open questions 4 points; both fixed (confirmed 2026-11-30). |
+| 3   | Is it right that an unanswered open question scores 0 instead of 4 minus the number of missing entries? (Implemented as 0.) | Peter | Open   |            |
 
 ---
 
