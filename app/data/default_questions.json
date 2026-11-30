@@ -1,0 +1,1163 @@
+{
+ "source": "IWF Technical Officials' Examination 2026 (questions and answer key)",
+ "questions": [
+  {
+   "source_ref": "Q.1",
+   "kind": "multiple-choice",
+   "text": "Bending or extending the arms during the recovery phase is:",
+   "options": [
+    "allowed if already reported to all on duty Referees and the Jury",
+    "an incorrect movement",
+    "allowed if already reported to the on duty Technical Controller"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.2",
+   "kind": "true-false",
+   "text": "In classification of athletes in Total, when two athletes record the same Total, the athlete with the lighter bodyweight wins.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.3",
+   "kind": "multiple-choice",
+   "text": "When do the Referees give the \"Down\" signal?",
+   "options": [
+    "2 seconds after the athlete becomes motionless in all parts of the body",
+    "1 second after the athlete becomes motionless in all parts of the body",
+    "As soon as the athlete becomes motionless in all parts of the body"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.4",
+   "kind": "true-false",
+   "text": "The technique known as “hooking” is permitted during the Clean & Jerk only.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.5",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "If an athlete lifts the barbell 5cm off the platform and replaces it on the platform with 30 seconds remaining on the clock; he/she cannot try the lift again.",
+    "If an athlete lifts the barbell off the platform and replaces it on the platform, he/she can try the lift again unless the barbell has reached the height of the knees.",
+    "If an athlete lifts the barbell approximately 10cm from the platform and replaces it on the platform with 15 seconds remaining on the clock, he/she cannot try the lift again."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.6",
+   "kind": "multiple-choice",
+   "text": "After the Referees’ signal to lower the barbell; the athlete may release the grip on the bar when:",
+   "options": [
+    "the bar has passed the level of the knees",
+    "the bar has passed the level of the shoulders",
+    "the bar has passed the level of the waist"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.7",
+   "kind": "multiple-choice",
+   "text": "A pause during the extension of the arms is:",
+   "options": [
+    "allowed",
+    "an incorrect movement",
+    "permitted during the execution of the Jerk"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.9",
+   "kind": "true-false",
+   "text": "Athletes must be weighed in the weightlifting costumes that they will compete in.",
+   "correct": true
+  },
+  {
+   "source_ref": "Q.10",
+   "kind": "multiple-choice",
+   "text": "“Pulling from the hang” means:",
+   "options": [
+    "stopping the upward movement of the barbell during the pull and is permitted",
+    "accelerating the upward movement of the barbell during the pull and is permitted",
+    "stopping the upward movement of the barbell during the pull and is an incorrect movement"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.11 (Junior / Senior)",
+   "kind": "open-number-series",
+   "text": "List the 8 bodyweight categories for Men (Junior / Senior), in kg. Separate them with commas and write the top (unlimited) category with a plus sign after the number.",
+   "series": [
+    [
+     60,
+     false
+    ],
+    [
+     65,
+     false
+    ],
+    [
+     70,
+     false
+    ],
+    [
+     75,
+     false
+    ],
+    [
+     85,
+     false
+    ],
+    [
+     95,
+     false
+    ],
+    [
+     110,
+     false
+    ],
+    [
+     110,
+     true
+    ]
+   ]
+  },
+  {
+   "source_ref": "Q.11 (Youth)",
+   "kind": "open-number-series",
+   "text": "List the 8 bodyweight categories for Men (Youth), in kg. Separate them with commas and write the top (unlimited) category with a plus sign after the number.",
+   "series": [
+    [
+     55,
+     false
+    ],
+    [
+     60,
+     false
+    ],
+    [
+     65,
+     false
+    ],
+    [
+     70,
+     false
+    ],
+    [
+     75,
+     false
+    ],
+    [
+     85,
+     false
+    ],
+    [
+     95,
+     false
+    ],
+    [
+     95,
+     true
+    ]
+   ]
+  },
+  {
+   "source_ref": "Q.12 (Junior / Senior)",
+   "kind": "open-number-series",
+   "text": "List the 8 bodyweight categories for Women (Junior / Senior), in kg. Separate them with commas and write the top (unlimited) category with a plus sign after the number.",
+   "series": [
+    [
+     49,
+     false
+    ],
+    [
+     53,
+     false
+    ],
+    [
+     57,
+     false
+    ],
+    [
+     61,
+     false
+    ],
+    [
+     69,
+     false
+    ],
+    [
+     77,
+     false
+    ],
+    [
+     86,
+     false
+    ],
+    [
+     86,
+     true
+    ]
+   ]
+  },
+  {
+   "source_ref": "Q.12 (Youth)",
+   "kind": "open-number-series",
+   "text": "List the 8 bodyweight categories for Women (Youth), in kg. Separate them with commas and write the top (unlimited) category with a plus sign after the number.",
+   "series": [
+    [
+     45,
+     false
+    ],
+    [
+     49,
+     false
+    ],
+    [
+     53,
+     false
+    ],
+    [
+     57,
+     false
+    ],
+    [
+     61,
+     false
+    ],
+    [
+     69,
+     false
+    ],
+    [
+     77,
+     false
+    ],
+    [
+     77,
+     true
+    ]
+   ]
+  },
+  {
+   "source_ref": "Q.13",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule:",
+   "options": [
+    "Touching the barbell with his / her footwear is an incorrect movement",
+    "Touching the barbell with his / her footwear is allowed",
+    "Touching the barbell with his / her footwear is allowed before the Clean"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.14",
+   "kind": "multiple-choice",
+   "text": "Touching the platform with:",
+   "options": [
+    "one knee is a correct movement",
+    "the knees during the Clean is a correct movement",
+    "any part of the body other than the feet is an incorrect movement"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.15",
+   "kind": "true-false",
+   "text": "It is an incomplete movement when an athlete fails to fully extend their knees at the completion of the Clean and before starting the Jerk.",
+   "correct": true
+  },
+  {
+   "source_ref": "Q.16",
+   "kind": "multiple-choice",
+   "text": "An attempt is valid when during the execution of a lift, the athlete comes near the edge of the platform and:",
+   "options": [
+    "touches the area outside the platform with any part of the body.",
+    "their shoes hang over the edge of the platform without touching the outside area.",
+    "touches the outside area with one shoe."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.17",
+   "kind": "multiple-choice",
+   "text": "Finishing with a “press out” means:",
+   "options": [
+    "continuing the extension of the arms after the athlete has reached the lowest point of his/her position in the squat or split for both the Snatch and the Jerk and is allowed",
+    "continuing the extension of the arms after the athlete has reached the highest point of his/her position in the squat or split for both the Snatch and the Jerk and is an incorrect movement",
+    "continuing the extension of the arms after the athlete has reached the lowest point of his/her position in the squat or split for both the Snatch and the Jerk and is an incorrect movement"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.18",
+   "kind": "multiple-choice",
+   "text": "If an athlete fails to place his/her feet parallel to the plane of the trunk, it means:",
+   "options": [
+    "it is an incomplete movement, the Referees press the red “Down” button",
+    "it is a complete movement, the Referees press the white “Down” button",
+    "it is an incomplete movement and the Referees don’t press any button"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.19",
+   "kind": "multiple-choice",
+   "text": "Failing to replace the complete barbell on the platform after the down signal is:",
+   "options": [
+    "an incorrect movement",
+    "a correct movement",
+    "a correct movement if the athlete lowers the barbell in front of the platform"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.20",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule",
+   "options": [
+    "Touching the head with the bar is allowed.",
+    "Touching the head (hair and any items on the head are considered to be part of the head) with the bar is an incorrect movement in the Clean.",
+    "Touching the head (hair and any items on the head are not considered to be part of the head) with the bar is an incorrect movement in the Jerk."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.21",
+   "kind": "true-false",
+   "text": "When snatching or cleaning in the squat style, athletes may not assist their recovery by swinging or rocking their body while in the squat position.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.22",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "Touching the thighs or the knees with the elbows or the upper arms is an incorrect movement.",
+    "Touching the thighs or the knees with the elbows is incorrect, but it is correct to touch with the upper arms.",
+    "Touching the thighs or the knees with the upper arm is incorrect, but it is correct to touch with the elbows."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.23",
+   "kind": "multiple-choice",
+   "text": "The terms “double clean” and “dirty clean” mean:",
+   "options": [
+    "Resting or placing the barbell on the chest at an intermediate point before its final position and is a correct movement",
+    "Resting or placing the barbell on the chest at an intermediate point before its final position and is an incorrect movement",
+    "Resting or placing the barbell on the chest at an intermediate point before its final position and is a correct movement as long as it is reported/displayed to the on-duty Referees prior to the lift"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.24",
+   "kind": "multiple-choice",
+   "text": "How many athletes per Member Federation can be entered in one bodyweight category if there is no specific Event Regulation relevant to the limit of participation?",
+   "options": [
+    "2",
+    "1",
+    "3"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.25",
+   "kind": "multiple-choice",
+   "text": "Before starting the:",
+   "options": [
+    "Jerk, any deliberate oscillation of the barbell to gain advantage is forbidden. The athlete must become motionless.",
+    "Jerk, any deliberate oscillation of the barbell to gain an advantage is forbidden. The athlete and the barbell must become motionless.",
+    "Snatch, any deliberate oscillation of the barbell to gain advantage is forbidden."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.26",
+   "kind": "true-false",
+   "text": "An athlete cannot change the width of their grip during the lift.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.29",
+   "kind": "multiple-choice",
+   "text": "The diameter of the grip section on the Women's bar is:",
+   "options": [
+    "2.8 cm",
+    "3.0 cm",
+    "2.5 cm"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.30",
+   "kind": "multiple-choice",
+   "text": "What is the maximum height of the competition stage measured from the level where the Referees’ and Jury seats are placed?",
+   "options": [
+    "80 cm",
+    "100 cm",
+    "120 cm"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.31",
+   "kind": "multiple-choice",
+   "text": "What is the width of training/warm-up platform?",
+   "options": [
+    "300 cm",
+    "400 cm",
+    "250 cm"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.33",
+   "kind": "multiple-choice",
+   "text": "The apparatus that provides the visual and audible \"Down\" signal is:",
+   "options": [
+    "located in the warm-up area",
+    "located on the left side of the competition platform/stage",
+    "placed on a stand in front of the competition platform/stage"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.34",
+   "kind": "multiple-choice",
+   "text": "To operate the visual and audible \"Down\" signal:",
+   "options": [
+    "one of the three Referees must give his/her decision of either \"Good Lift\" or \"No Lift\"",
+    "two of the three Referees must give an identical decision of either \"Good Lift\" or \"No Lift\"",
+    "three Referees must give an identical decision of either \"Good Lift\" or \"No Lift\""
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.35",
+   "kind": "multiple-choice",
+   "text": "After the visible and audible \"Down\" signal and before the decision lights operate:",
+   "options": [
+    "the Referees have 2 seconds to reverse their decision",
+    "the Referees cannot reverse their decision",
+    "the Referees have 3 seconds to reverse their decision"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.36",
+   "kind": "true-false",
+   "text": "Athlete bibs are worn for athlete identification during competition and are labelled with the athlete’s start number.",
+   "correct": true
+  },
+  {
+   "source_ref": "Q.37",
+   "kind": "multiple-choice",
+   "text": "If a Referee sees a mistake during the execution of a lift, he/she must:",
+   "options": [
+    "immediately press the red button",
+    "immediately press the white button",
+    "raise his/her hand and say \"Down\""
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.38",
+   "kind": "multiple-choice",
+   "text": "At the weigh-in, what is the correct rule?",
+   "options": [
+    "250 grams must be deducted from the weight shown on the scales to allow for the weight of the costume for all athletes who weigh heavier than their entered category.",
+    "250 grams must be deducted from the weight shown on the scales to allow for the weight of the costume for all athletes competing.",
+    "200 grams must be deducted from the weight shown on the scales to allow for the weight of the costume for all athletes competing."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.39",
+   "kind": "multiple-choice",
+   "text": "Which unitard can the athletes wear?",
+   "options": [
+    "one-piece, loose fitting, collarless, black, no design and no pattern",
+    "two pieces, tight fitting, collarless, any colour, no design and no pattern",
+    "one-piece, tight fitting, with collar, black, no design and no pattern"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.40",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "a unitard can be worn over the costume",
+    "a pair of shorts may be worn under the costume",
+    "it is permitted to wear a two-piece costume"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.41",
+   "kind": "multiple-choice",
+   "text": "The maximum width of an athlete’s belt is:",
+   "options": [
+    "10 cm",
+    "12 cm",
+    "14 cm"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.42",
+   "kind": "multiple-choice",
+   "text": "Any apparent effort of performing the Jerk that is not completed (i.e. lowering the body; bending the knees) is:",
+   "options": [
+    "an incorrect movement",
+    "a correct movement",
+    "a correct movement if the athlete tries to lower their body or bend their knees only once"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.43",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "It is permitted to wear sticking plasters which protrude in front of the fingertips.",
+    "Any bandage worn on the trunk must be worn under the costume.",
+    "No tape or substitutes are allowed within eight (8) cm of the elbow area. The eight (8) cm area consists of four (4) cm above and four (4) cm below the elbow."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.44",
+   "kind": "true-false",
+   "text": "The use of chalk (magnesium carbonate) is permitted.",
+   "correct": true
+  },
+  {
+   "source_ref": "Q.45",
+   "kind": "multiple-choice",
+   "text": "The diameter of the largest disc is:",
+   "options": [
+    "46 cm",
+    "45 cm",
+    "40 cm"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.46",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule:",
+   "options": [
+    "There can be a connection between a wrist bandage and an elbow bandage.",
+    "There can be a connection between a wrist bandage and a hand bandage.",
+    "There cannot be any connection between a wrist bandage and a hand bandage."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.47",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule?",
+   "options": [
+    "No bandages or substitutes are allowed on the elbow(s).",
+    "No bandages or substitutes are allowed on the thigh(s).",
+    "No bandages are allowed to be worn on the unitard."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.48",
+   "kind": "true-false",
+   "text": "Sticking plasters worn on the fingers may protrude beyond the fingertips.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.49",
+   "kind": "multiple-choice",
+   "text": "The weigh-in begins:",
+   "options": [
+    "24 hours before the start of competition",
+    "2 hours before the start of competition",
+    "3 hours before the start of competition"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.50",
+   "kind": "multiple-choice",
+   "text": "The weigh-in lasts:",
+   "options": [
+    "2 hours",
+    "1 hour and 30 minutes",
+    "1 hour"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.51",
+   "kind": "multiple-choice",
+   "text": "If an athlete cannot fully extend his/her elbow(s) the athlete:",
+   "options": [
+    "is allowed to compete if the athlete displays/reports that they cannot fully extend their elbow(s) to the Referees and the Jury prior to the start of competition",
+    "is not allowed to compete and must withdraw from the competition",
+    "is allowed to compete only if he/she brings a Doctor’s certificate"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.52",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule:",
+   "options": [
+    "Two Referees verify the bodyweight and the Competition Secretary records the information.",
+    "The Centre Referee operates the scale and the other two Referees verify the bodyweight, which the Competition Secretary records.",
+    "All three Referees must operate the scale and verify the bodyweight and the Competition Secretary records the information."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.53",
+   "kind": "multiple-choice",
+   "text": "During the allocated weigh-in time:",
+   "options": [
+    "athletes who are under or over the limits of the bodyweight category may return two times to make weight",
+    "athletes who are under or over the limits of the bodyweight category may return as many times as required to make weight",
+    "athletes who are under or over the limits of the bodyweight category may return three times to make weight"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.54",
+   "kind": "multiple-choice",
+   "text": "As soon as the athlete has weighed within the officially entered bodyweight category, accompanying Team Officials must be provided with Warm-up Passes for access to the warm-up area and Challenge cards as per the following:",
+   "options": [
+    "one athlete – three Passes, one Challenge card two athletes – four Passes, two Challenge cards any additional athlete (combined categories/Events) – two Passes per athlete, one Challenge card per athlete",
+    "one athlete – three Passes, one Challenge card two athletes – three Passes, two Challenge cards any additional athlete (combined categories/Events) – two Passes per athlete, one Challenge card per athlete",
+    "one athlete – three Passes, one Challenge card two athletes – four Passes, two Challenge cards any additional athlete (combined categories/Events) – one Pass per athlete, one Challenge card per athlete"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.55",
+   "kind": "multiple-choice",
+   "text": "Types of the passes a team to enter the Warm-up area are:",
+   "options": [
+    "Athlete Pass, Lead Coach Pass and Physiotherapist Pass",
+    "Athlete Pass, Lead Coach Pass and Support Coach Pass",
+    "Athlete Pass, Support Coach Pass and Team Doctor Pass"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.56",
+   "kind": "multiple-choice",
+   "text": "The Introduction of athletes begins:",
+   "options": [
+    "15 minutes before the scheduled start time of the competition",
+    "At the scheduled start time of the competition",
+    "2 hours and 15 minutes after the beginning of the weigh-in"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.57",
+   "kind": "true-false",
+   "text": "The maximum width of skin that can be covered by a bandage on the wrist is 10 cm.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.58",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "The total weight of the starting attempts declared and actually taken in the Snatch and the Clean & Jerk must equal or exceed the weight of the verified Entry Total minus 20kg.",
+    "The total weight of the starting attempts declared in the Snatch and the Clean & Jerk must equal 20kg below the announced Entry Total for the Men’s and Women’s competition.",
+    "The total weight of the starting attempts declared and actually taken in the Snatch and the Clean & Jerk cannot be less than 20kg below the announced Entry Total for the Men’s competition, and less than 15kg below the announced Entry Total for the Women’s competition."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.59",
+   "kind": "multiple-choice",
+   "text": "Choose the correct starting attempt for the following scenario in the 60kg category with an Entry Total of 200kg; Snatch Results = 1st attempt 80kg (Good Lift); 2nd attempt 83kg (Good Lift); 3rd attempt 85kg (Good Lift):",
+   "options": [
+    "the athlete must start with at least 90kg in the Clean & Jerk",
+    "the athlete must start with at least 95kg in the Clean & Jerk",
+    "the athlete must start with at least 100kg in the Clean & Jerk"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.60",
+   "kind": "multiple-choice",
+   "text": "When an athlete wishes to change the weight originally selected, the Team Official / athlete must:",
+   "options": [
+    "notify the Chief Marshal by signing the Athlete’s Card before the final call.",
+    "notify the Chief Marshal by signing the Athlete’s Card for the first attempt only.",
+    "notify the Chief Marshal verbally within 10 seconds before the final call."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.61",
+   "kind": "multiple-choice",
+   "text": "When an athlete wishes to increase the weight which he/she was automatically given by the competition management system, the athlete or Team Official must notify the Chief Marshal:",
+   "options": [
+    "within the first 30 seconds of the call. This is the same for both the 1-minute and 2-minute clock.",
+    "before the final call. This is the same for both the 1-minute and 2-minute clock.",
+    "before the final call for the 1-minute clock and 30 seconds before the final call for the 2-minute clock"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.62",
+   "kind": "multiple-choice",
+   "text": "The minimum increase between the first and second attempt is:",
+   "options": [
+    "1 kg",
+    "2.5 kg",
+    "2 kg"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.63",
+   "kind": "multiple-choice",
+   "text": "Assuming it is the athlete’s first attempt, what is the correct rule?",
+   "options": [
+    "One and a half minutes (90 seconds) is allocated to each athlete between the calling of his/her name and the beginning of the attempt.",
+    "One minute (60 seconds) is allocated to each athlete between the calling of his/her name and the beginning of the attempt.",
+    "Two minutes (120 seconds) is allocated to each athlete between the calling of his/her name and the beginning of the attempt."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.64",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule:",
+   "options": [
+    "Athletes or Team Officials cannot change their decision to withdraw from competition once it has been officially announced.",
+    "Athletes or Team Officials cannot change their decision to withdraw from competition once the Athlete’s Card has been signed.",
+    "Athletes or Team Officials can change their decision to withdraw from competition within the first 30 seconds."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.65",
+   "kind": "multiple-choice",
+   "text": "When an athlete attempts two lifts in succession, he/she is allocated:",
+   "options": [
+    "1 minute",
+    "2 minutes",
+    "3 minutes"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.66",
+   "kind": "multiple-choice",
+   "text": "When an athlete is called but fails to appear on the platform within his/her allocated time the:",
+   "options": [
+    "Referees must tell the Jury",
+    "Timekeeper must stop the clock",
+    "Referees must give \"No Lift\""
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.67",
+   "kind": "multiple-choice",
+   "text": "Before the first attempt or between two attempts:",
+   "options": [
+    "1 change of weight is allowed, excluding the automatic increment",
+    "2 changes of weight are allowed, excluding the automatic increment",
+    "3 changes of weight are allowed, excluding the automatic increment"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.68",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "Athletes or Team Officials cannot decrease the weight of the barbell once the announced weight is loaded.",
+    "Athletes or Team Officials cannot decrease the weight of the barbell once the announced weight is loaded and the clock has started.",
+    "Athletes or Team Officials can decrease the weight of the barbell within the first 30 seconds."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.69",
+   "kind": "multiple-choice",
+   "text": "An athlete who is too heavy at weigh-in:",
+   "options": [
+    "may compete in the next higher category",
+    "is not allowed to be weighed again",
+    "cannot compete in the next higher category"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.70",
+   "kind": "multiple-choice",
+   "text": "There are 4 factors to take in consideration in the order of calling the athletes:",
+   "options": [
+    "- weight of the barbell (lightest weight first) - number of the attempt (lowest number first) - sequence/order of the previous attempt(s) (the athlete who lifted latest is first) - start number of the athlete (lowest first)",
+    "- weight of the barbell (lightest weight first) - number of the attempt (lowest number first) - sequence/order of the previous attempt(s) (the athlete who lifted earliest is first) - start number of the athlete (lowest first)",
+    "- weight of the barbell (lightest weight first) - number of the attempt (lowest number first) - sequence/order of the previous attempt(s) (the athlete who lifted earliest is first) - start number of the athlete (highest first)"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.71",
+   "kind": "multiple-choice",
+   "text": "After the Snatch competition there is a:",
+   "options": [
+    "10 minute break to allow the athletes to warm up for the Clean & Jerk",
+    "15 minute break to allow the athletes to warm up for the Clean & Jerk unless otherwise stated by Chair of the Jury",
+    "there is a 10 minute break to allow the athletes to warm up for the Clean & Jerk but 15 minutes if there are 5 or less athletes"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.72",
+   "kind": "multiple-choice",
+   "text": "In very hot weather:",
+   "options": [
+    "the Chair of the Jury decides if the Referees can remove their jacket",
+    "the Technical Controller decides if the Referees can remove their jacket",
+    "it is not allowed to work without a jacket"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.73",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "Zero in the Snatch at the Olympic Games does not eliminate an athlete from the competition; he/she is allowed to continue in the Clean & Jerk.",
+    "Zero in the Snatch at the Olympic Games eliminates an athlete from the competition; he/she is not allowed to continue in the Clean & Jerk.",
+    "Zero in the Snatch at the World Championships eliminates an athlete from the competition."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.74",
+   "kind": "multiple-choice",
+   "text": "The athletes are called to the weigh-in room according to:",
+   "options": [
+    "their best result",
+    "the progression of their lot number",
+    "the time of their arrival at the weigh-in room"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.75",
+   "kind": "true-false",
+   "text": "If a lift is failed because the platform is damaged or the barbell becomes disarranged during the lift; or there is an incursion or any other, external interference, the Referee(s) must grant an additional attempt for the affected athlete.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.77",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "Challenge is invalid if the submission of the Challenge Card is after the call for the next attempt has been made even before the clock has not been started yet for the next athlete.",
+    "Challenge is valid if the submission of the Challenge Card is before the timing clock is started for the next attempt, or the next athlete having been called appears on the stage, whichever is the first.",
+    "Challenge is valid if the submission of the Challenge Card is before the timing clock is started for the next attempt, or the next athlete having been called appears on the stage, whichever is the last."
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.78",
+   "kind": "multiple-choice",
+   "text": "Technical Officials must wear the official IWF uniform consisting of:",
+   "options": [
+    "blue jacket, white shirt, IWF tie/scarf, beige trousers/skirt and the IWF TO metal badge, pinned on the left lapel of the jacket, IWF TO badge sewn on the left breast pocket",
+    "navy blue jacket, white shirt, IWF tie/scarf, navy blue trousers/skirt and the NOC metal badge, pinned on the left lapel of the jacket, NOC badge sewn on the left breast pocket",
+    "navy blue jacket, white shirt, IWF tie/scarf, navy blue trousers/skirt and the IWF TO metal badge on, pinned on the left lapel of the jacket, IWF TO badge sewn on the left breast pocket"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.79",
+   "kind": "multiple-choice",
+   "text": "Who can call the Referees to the Jury table?",
+   "options": [
+    "The Chair of the Jury cannot call the Referees to the Jury table",
+    "The General Secretary of the IWF can call one of the Referees to the Jury table",
+    "The Chair of the Jury can call any of the Referees to the Jury table"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.80",
+   "kind": "multiple-choice",
+   "text": "Adjudication Panel consists of:",
+   "options": [
+    "four (4) Jury Members and three (3) Referees, for a total of seven (7) voting officials.",
+    "five (5) Jury Members and three (3) Referees, for a total of eight (8) voting officials.",
+    "six (6) Jury Members and three (3) Referees, for a total of nine (9) voting officials."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.82",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "Side Referees must be seated on the same line as and parallel with the Centre Referee two hundred to three hundred (200-300) cm from the Centre Referee.",
+    "Side Referees must be seated on the same line as and parallel with the Centre Referee three hundred to four hundred (300-400) cm from the Centre Referee.",
+    "Side Referees must be seated on the same line as and parallel with the Centre Referee four hundred to five hundred (400-500) cm from the Centre Referee."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.83",
+   "kind": "multiple-choice",
+   "text": "What is the correct rule?",
+   "options": [
+    "All members of a Jury must be International Category 1 Technical Officials.",
+    "Some of the Jury members may be International Category 1 Technical Officials, the others may be Category 2.",
+    "All members of a Jury must be International Technical Officials."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.84",
+   "kind": "multiple-choice",
+   "text": "During the weigh-in athletes are:",
+   "options": [
+    "entitled to wear jewelry, hair adornments and religious head gear but must not wear watches.",
+    "not entitled to wear jewelry, watches, hair adornments and religious head gear.",
+    "entitled to religious head gear but cannot wear jewelry, watches and/or hair adornments."
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.85",
+   "kind": "multiple-choice",
+   "text": "A mistake in refereeing can be made involuntarily; in this case:",
+   "options": [
+    "the Referee is allowed to explain his/her decision",
+    "the Jury can replace the Referee immediately",
+    "the Competition Director can change the decision of the Referee"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.86",
+   "kind": "multiple-choice",
+   "text": "During the course of the competition and after a first warning:",
+   "options": [
+    "the Jury cannot replace any Referee whose decisions prove him/her to be incompetent",
+    "the Chair of the Jury may replace any Referee whose decisions prove him/her to be incompetent",
+    "the Jury, by unanimous vote, can replace any Referee whose decisions prove him/her to be incompetent"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.87",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule when VPT (Video Playback Technology) is not in use:",
+   "options": [
+    "The Jury cannot change a decision of the Referees.",
+    "The Jury can change the decision of the Referees when that decision has been judged by the Jury to be technically incorrect by a majority.",
+    "The Jury has the power to reverse a decision when the Referees’ decision has been judged unanimously by the Jury to be technically incorrect."
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.88",
+   "kind": "multiple-choice",
+   "text": "Choose the correct rule when VPT is in use:",
+   "options": [
+    "VPT is reviewed only by the Jury to find the final determination",
+    "VPT is reviewed by Jury and two (2) of the Referees and one (1) Technical Controller to find the final determination",
+    "VPT is reviewed by Jury and all Referees to find the final determination"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.89",
+   "kind": "multiple-choice",
+   "text": "When VPT is in use, three (3) Jury members press red and three (3) Referees press white:",
+   "options": [
+    "VPT is not reviewed",
+    "VPT is reviewed if the Chair of the Jury agrees to do so",
+    "VPT is reviewed automatically"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.90",
+   "kind": "multiple-choice",
+   "text": "When VPT is in use, two (2) Jury members press red and one (1) Referee presses red:",
+   "options": [
+    "VPT is reviewed",
+    "VPT is not reviewed",
+    "VPT is reviewed and the final determination is made by the majority of the adjudication panel"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.91",
+   "kind": "multiple-choice",
+   "text": "Technical Officials who fail the practical and written examination must wait:",
+   "options": [
+    "2 years before taking the examination again",
+    "1 year before taking the examination again",
+    "6 months before taking the examination again"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.92",
+   "kind": "multiple-choice",
+   "text": "What is an Athlete’s Card?",
+   "options": [
+    "An official document issued for each athlete to record the athlete’s declarations and attempts and contains no other information.",
+    "An official document issued for each athlete to record the athletes’ declarations/ attempts and the athlete’s name; date of birth; IWF/IOC code; bodyweight category; group (if applicable); Entry Total; and start number (if assigned at the completion of weigh-in).",
+    "An official document issued for each athlete as proof of athlete membership to the IWF and signed by the IWF President."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.94",
+   "kind": "multiple-choice",
+   "text": "The Centre Referee is seated:",
+   "options": [
+    "600 cm from the front of the platform",
+    "500 cm from the middle of the platform",
+    "400 cm from the front of the platform"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.95",
+   "kind": "multiple-choice",
+   "text": "During the competition, who can move the barbell on the platform?",
+   "options": [
+    "Only the Team Official or loaders can move the barbell to a new position on the platform.",
+    "Only the Centre Referee can move the barbell to a new position on the platform.",
+    "Only the athlete and loaders can move the barbell to a new position on the platform."
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.96",
+   "kind": "multiple-choice",
+   "text": "In the event of a failure of the Referee Light System:",
+   "options": [
+    "the lights may be substituted by small red or white flags",
+    "the lights may be substituted by small red or green flags",
+    "the competition must be stopped until the lights are fixed"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.97",
+   "kind": "true-false",
+   "text": "If an athlete, during the execution of the lift moves to a position where the view of the Referee is impaired, the Referee(s) cannot move to a position to observe the lift correctly.",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.98",
+   "kind": "multiple-choice",
+   "text": "During the course of the competition, a Referee must:",
+   "options": [
+    "attempt to be in accord with the decisions of the other Referees",
+    "not attempt to influence the decisions of the other Referees",
+    "attempt to be in accord with the Chair of the Jury"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.99",
+   "kind": "true-false",
+   "text": "Athletes may use any warm-up platform he/she wants. The order of priority for choosing the warm-up platform is according to the lot number (lowest number first).",
+   "correct": false
+  },
+  {
+   "source_ref": "Q.100",
+   "kind": "multiple-choice",
+   "text": "Which is correct?",
+   "options": [
+    "During the practical examination, Technical Officials must referee at least 200 attempts; including uncompleted and completed attempts.",
+    "During the practical examination, Technical Officials must referee at least 100 attempts; including uncompleted and completed attempts.",
+    "During the practical examination, Technical Officials must referee at least 100 attempts plus uncompleted attempts."
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.101",
+   "kind": "multiple-choice",
+   "text": "The results of the Technical Officials practical examination are calculated from the completed attempts. Category 1 Technical Officials must achieve a minimum result of:",
+   "options": [
+    "97%",
+    "95%",
+    "90%"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.102",
+   "kind": "multiple-choice",
+   "text": "When the Referee Light System is not used and if the Side Referee sees a serious fault during the execution of a lift, the:",
+   "options": [
+    "Referee must raise the red flag to call attention to the fault",
+    "Chair of the Jury stops the lift",
+    "Referee can stop the lift"
+   ],
+   "correct": 1
+  },
+  {
+   "source_ref": "Q.103",
+   "kind": "multiple-choice",
+   "text": "If the starting weight of the Clean & Jerk does not respect the 20kg Rule and the athlete/Team Official refuses to increase the weight:",
+   "options": [
+    "the first attempt of the Clean & Jerk becomes No Lift.",
+    "the athlete will be granted an additional attempt.",
+    "the athlete is eliminated from the competition."
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.104",
+   "kind": "multiple-choice",
+   "text": "The Marshals’ Table must be open:",
+   "options": [
+    "ten (10) minutes prior to the start of the introduction of athletes",
+    "twenty (20) minutes prior to the start of the introduction of athletes",
+    "thirty (30) minutes prior to the start of the introduction of athletes"
+   ],
+   "correct": 3
+  },
+  {
+   "source_ref": "Q.105",
+   "kind": "multiple-choice",
+   "text": "When an athlete or Team Official asks for a change of weight and still has to take the next weight:",
+   "options": [
+    "the timing clock remains running while the weight is changed",
+    "the clock is stopped while the weight is changed and after the change has been completed, the clock continues to run until the end of the allocated time",
+    "the clock is stopped while the weight is changed and after the change has been completed, the clock is reset to the normal 1 or 2 minute(s)"
+   ],
+   "correct": 2
+  },
+  {
+   "source_ref": "Q.106",
+   "kind": "multiple-choice",
+   "text": "When should the Timekeeper stop the timing clock?",
+   "options": [
+    "Immediately as the barbell is raised from the platform.",
+    "Immediately as the barbell passes the height of the athlete's knees.",
+    "After the completion of the attempt."
+   ],
+   "correct": 1
+  }
+ ]
+}

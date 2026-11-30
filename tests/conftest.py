@@ -1,3 +1,4 @@
+import os
 import re
 import uuid
 from datetime import timedelta
@@ -7,6 +8,8 @@ import pytest
 from app import clock, create_app
 from app.auth import hash_password
 from app.db import get_db
+
+os.environ["SEED_DEFAULT_QUESTIONS"] = "0"  # tests start with an empty bank; seeding has its own tests
 
 PASSWORD = "correct horse battery"
 

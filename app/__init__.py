@@ -3,7 +3,7 @@ import secrets
 
 from flask import Flask, g, render_template
 
-from . import accounts, auth, cli, db, exam, invites, questions, results, security
+from . import accounts, auth, cli, db, exam, invites, questions, results, security, seed
 
 
 def _secret_key(instance_path):
@@ -26,6 +26,8 @@ def create_app(test_config=None):
         DATABASE=os.path.join(app.instance_path, "exam.sqlite"),
         BASE_URL=os.environ.get("BASE_URL"),
         CSRF_ENABLED=True,
+        # The default questions are loaded once on a new database; set SEED_DEFAULT_QUESTIONS=0 to skip.
+        SEED_DEFAULT_QUESTIONS=os.environ.get("SEED_DEFAULT_QUESTIONS", "1") != "0",
         # Set SESSION_COOKIE_SECURE=1 when served over https (required in production, NFR-003).
         SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
         SESSION_COOKIE_HTTPONLY=True,
@@ -44,6 +46,7 @@ def create_app(test_config=None):
 
     app.extensions["outbox"] = []
     db.init_app(app)
+    seed.seed_default_questions(app)
     cli.register(app)
 
     app.before_request(auth.load_user)

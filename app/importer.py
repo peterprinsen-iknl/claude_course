@@ -9,6 +9,8 @@ The parsing works on plain text so it can be tested without PDF files; `read_pdf
 extraction. Question text is kept as written in the source.
 """
 
+import json
+import os
 import re
 import uuid
 from dataclasses import dataclass, field
@@ -47,6 +49,9 @@ class PlanItem:
 class Plan:
     items: list = field(default_factory=list)
     skipped: list = field(default_factory=list)  # (number, reason)
+
+
+DEFAULT_QUESTIONS_PATH = os.path.join(os.path.dirname(__file__), "data", "default_questions.json")
 
 
 def read_pdf_text(path):
@@ -250,3 +255,52 @@ def describe(item):
     if item.kind == qbank.OPEN:
         return f"open: {format_series(item.content)}"
     return item.kind
+
+
+# --- The default question set (a JSON file generated from an import) ---------------------
+
+
+def plan_to_data(plan, source):
+    """The plan as plain data for app/data/default_questions.json."""
+    questions = []
+    for item in plan.items:
+        entry = {"source_ref": f"Q.{item.number}", "kind": item.kind, "text": item.text}
+        if item.kind == qbank.MULTIPLE_CHOICE:
+            options, correct = item.content
+            entry.update(options=options, correct=correct)
+        elif item.kind == qbank.TRUE_FALSE:
+            entry.update(correct=item.content)
+        else:
+            entry.update(series=[[number, plus] for number, plus in item.content])
+        questions.append(entry)
+    return {"source": source, "questions": questions}
+
+
+def plan_from_data(data):
+    """Read the JSON data back into a Plan, checking every question against the question bank rules."""
+    plan = Plan()
+    for entry in data["questions"]:
+        kind, text, ref = entry["kind"], entry["text"], entry.get("source_ref", "?")
+        if kind == qbank.MULTIPLE_CHOICE:
+            options, correct = list(entry["options"]), entry["correct"]
+            errors = qbank.validate_multiple_choice(text, options, correct)
+            content, key = (options, correct), (kind, text, tuple(options), correct)
+        elif kind == qbank.TRUE_FALSE:
+            correct = bool(entry["correct"])
+            errors = qbank.validate_true_false(text, "true" if correct else "false")
+            content, key = correct, (kind, text, correct)
+        elif kind == qbank.OPEN:
+            series = [(number, bool(plus)) for number, plus in entry["series"]]
+            errors, _ = qbank.validate_open(text, format_series(series))
+            content, key = series, (kind, text, tuple(series))
+        else:
+            raise ValueError(f"{ref}: unknown question type {kind!r}")
+        if errors:
+            raise ValueError(f"{ref}: " + "; ".join(errors.values()))
+        plan.items.append(PlanItem(ref.removeprefix("Q."), kind, text, content, key))
+    return plan
+
+
+def load_default_plan(path=DEFAULT_QUESTIONS_PATH):
+    with open(path, encoding="utf-8") as handle:
+        return plan_from_data(json.load(handle))

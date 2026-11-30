@@ -58,3 +58,19 @@ def register(app):
         except LookupError as error:
             raise click.ClickException(str(error))
         click.echo(f"Created {created} question(s); {already} were already in the question bank.")
+
+    @app.cli.command("export-default-questions")
+    @click.option("--questions", "questions_path", required=True, type=click.Path(exists=True, dir_okay=False), help="Questions PDF.")
+    @click.option("--answers", "answers_path", required=True, type=click.Path(exists=True, dir_okay=False), help="Answers PDF.")
+    @click.option("--source", default="IWF Technical Officials' Examination 2026 (questions and answer key)", show_default=True)
+    @click.option("--out", "out_path", default=importer.DEFAULT_QUESTIONS_PATH, show_default=True, type=click.Path(dir_okay=False))
+    def export_default_questions(questions_path, answers_path, source, out_path):
+        """Write the importable questions of an examination PDF pair to the default question set (JSON)."""
+        import json
+
+        plan = importer.build_plan(importer.read_pdf_text(questions_path), importer.read_pdf_text(answers_path))
+        data = importer.plan_to_data(plan, source)
+        with open(out_path, "w", encoding="utf-8") as handle:
+            json.dump(data, handle, ensure_ascii=False, indent=1)
+            handle.write(chr(10))
+        click.echo(f"Wrote {len(data['questions'])} questions to {out_path}; {len(plan.skipped)} were skipped.")

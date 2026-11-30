@@ -68,8 +68,10 @@ def test_plus_makes_a_different_entry():
     assert score_open_answer([(70, True)], [(70, True)]) == 4
 
 
-def test_unanswered_open_question_scores_zero():
-    assert score_open_answer([(60, False)], []) == 0
+def test_unanswered_open_question_scores_four_minus_the_missing_entries():
+    assert score_open_answer([(60, False)], []) == 3
+    assert score_open_answer([(60, False), (65, False), (70, False)], []) == 1
+    assert score_open_answer([(1, False), (2, False), (3, False), (4, False), (5, False)], []) == 0  # never below 0
 
 
 # SC-005 (FR-004)

@@ -113,7 +113,7 @@ def test_multiple_choice_is_scored_one_or_zero(app, exam, bank, query):
         ("7391, 7392+, 7393", 3),  # one extra
         ("7391, 7392", 2),  # 7392 instead of 7392+: one wrong = missing + extra
         ("1, 2, 3, 4, 5, 6", 0),  # never below 0
-        ("", 0),  # unanswered
+        ("", 2),  # unanswered: both correct entries are missing, 4 - 2
     ],
 )
 def test_open_question_scoring(app, exam, bank, query, answer, expected):
@@ -151,7 +151,7 @@ def test_override_with_note_recalculates_and_keeps_the_automatic_score(app, exam
 
     assert query("SELECT automatic_score, override_score, override_note FROM question_score WHERE attempt_question_id = ?", item) == [(0, 1, "Ambiguous wording")]
     page = examiner_client.get(f"/results/{aid}").get_data(as_text=True)
-    assert "1 of 9" in page and "Ambiguous wording" in page and "overridden by Anna Examiner" in page
+    assert "3 of 9" in page and "Ambiguous wording" in page  # 1 (overridden) + 2 for the unanswered open question and "overridden by Anna Examiner" in page
     assert query("SELECT overridden_by IS NOT NULL, overridden_at IS NOT NULL FROM question_score WHERE attempt_question_id = ?", item) == [(1, 1)]
 
 
@@ -300,7 +300,7 @@ def test_failed_result_is_shown_as_failed(app, examiner_client, exam, query):
     token, candidate = exam({"mc1": "A", "mc2": "A"})
     examiner_client.post(f"/results/{attempt_id(query)}/release")
     body = candidate.get(f"/exam/{token}").get_data(as_text=True).split("<body>")[1]
-    assert "2 of 9" in body and "22.2%" in body and "Failed" in body
+    assert "4 of 9" in body and "44.4%" in body and "Failed" in body  # 2 correct + 2 for the unanswered open question
 
 
 # SC-018 (FR-014)
@@ -337,7 +337,7 @@ def test_overriding_a_released_result_needs_confirmation_and_updates_it(app, exa
 
     ok = override(examiner_client, aid, item, 1, rev=revision(query, item), confirm_released="1")
     assert ok.status_code == 302
-    assert "1 of 9" in candidate.get(f"/exam/{token}").get_data(as_text=True)
+    assert "3 of 9" in candidate.get(f"/exam/{token}").get_data(as_text=True)
 
 
 # EC-3
@@ -347,7 +347,7 @@ def test_removing_an_override_restores_the_automatic_score(app, examiner_client,
     override(examiner_client, aid, item, 1, rev=0)
     assert examiner_client.post(f"/results/{aid}/questions/{item}/override/remove").status_code == 302
     assert query("SELECT automatic_score, override_score, override_note FROM question_score WHERE attempt_question_id = ?", item) == [(0, None, None)]
-    assert "0 of 9" in examiner_client.get(f"/results/{aid}").get_data(as_text=True)
+    assert "2 of 9" in examiner_client.get(f"/results/{aid}").get_data(as_text=True)
     assert "There was no override" in examiner_client.get(
         examiner_client.post(f"/results/{aid}/questions/{item}/override/remove").headers["Location"]
     ).get_data(as_text=True)

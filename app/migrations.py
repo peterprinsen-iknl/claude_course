@@ -238,6 +238,14 @@ DROP TABLE mc_option;
 ALTER TABLE mc_option_new RENAME TO mc_option;
 """
 
+# 8: remember one-off set-up work (for example that the default questions were loaded)
+M8 = """
+CREATE TABLE app_setting (
+    key   TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+);
+"""
+
 NO_FOREIGN_KEYS = {7}  # migration numbers that must run with PRAGMA foreign_keys = OFF
 
-MIGRATIONS = [M1, M2, M3, M4, M5, M6, M7]
+MIGRATIONS = [M1, M2, M3, M4, M5, M6, M7, M8]

@@ -56,7 +56,8 @@ def count_errors(correct, answer):
 
 
 def score_open_answer(correct, answer):
-    """4 points minus 1 per error, never below 0. No answer at all scores 0."""
-    if not answer:
-        return 0
+    """4 points minus 1 per error, never below 0.
+
+    An unanswered question has every correct entry missing, so it scores 4 minus the number of entries.
+    """
     return max(0, OPEN_QUESTION_POINTS - count_errors(correct, answer))
