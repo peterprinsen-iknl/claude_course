@@ -37,8 +37,10 @@ def test_valid_question_is_stored_with_confirmation(client, query):
     response = submit(client, text="Valid text", options=("One", "Two", "Three"), correct="2")
 
     assert response.status_code == 302
-    assert query("SELECT type, text FROM question") == [("multiple-choice", "Valid text")]
-    assert query("SELECT text, is_correct, position FROM answer_option ORDER BY position") == [
+    assert query(
+        "SELECT q.type, q.current_version, v.text FROM question q JOIN question_version v ON v.question_id = q.id"
+    ) == [("multiple-choice", 1, "Valid text")]
+    assert query("SELECT text, is_correct, position FROM mc_option ORDER BY position") == [
         ("One", 0, 1),
         ("Two", 1, 2),
         ("Three", 0, 3),
@@ -159,6 +161,6 @@ def test_database_rejects_a_fourth_option(app, client):
         db = get_db()
         qid = db.execute("SELECT id FROM question").fetchone()["id"]
         db.execute(
-            "INSERT INTO answer_option (id, question_id, text, is_correct, position) VALUES ('x', ?, 'D', 0, 4)",
+            "INSERT INTO mc_option (id, question_id, version, text, is_correct, position) VALUES ('x', ?, 1, 'D', 0, 4)",
             (qid,),
         )

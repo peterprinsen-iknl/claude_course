@@ -64,4 +64,69 @@ CREATE TABLE login_throttle (
 );
 """
 
-MIGRATIONS = [M1, M2]
+# 3: spec 002 + 003 - open number-series questions and versioned questions
+M3 = """
+-- Questions created with the placeholder login (before spec 007) have no examiner row.
+INSERT INTO examiner (id, name, email, role, status, created_at, removed_at)
+SELECT DISTINCT created_by, 'Placeholder examiner', 'placeholder-' || created_by || '@invalid',
+       'examiner', 'removed', strftime('%Y-%m-%dT%H:%M:%SZ', 'now'), strftime('%Y-%m-%dT%H:%M:%SZ', 'now')
+  FROM question WHERE created_by NOT IN (SELECT id FROM examiner);
+
+ALTER TABLE question RENAME TO question_old;
+ALTER TABLE answer_option RENAME TO answer_option_old;
+
+CREATE TABLE question (
+    id              TEXT PRIMARY KEY,
+    type            TEXT NOT NULL CHECK (type IN ('multiple-choice', 'open-number-series')),
+    current_version INTEGER NOT NULL CHECK (current_version >= 1),
+    created_at      TEXT NOT NULL,
+    created_by      TEXT NOT NULL REFERENCES examiner (id),
+    deleted_at      TEXT
+);
+
+-- An immutable snapshot of a question; answers refer to a specific version.
+CREATE TABLE question_version (
+    question_id TEXT NOT NULL REFERENCES question (id),
+    version     INTEGER NOT NULL CHECK (version >= 1),
+    text        TEXT NOT NULL CHECK (length(trim(text)) > 0 AND length(text) <= 500),
+    created_at  TEXT NOT NULL,
+    created_by  TEXT NOT NULL REFERENCES examiner (id),
+    PRIMARY KEY (question_id, version)
+);
+
+CREATE TABLE mc_option (
+    id          TEXT PRIMARY KEY,
+    question_id TEXT NOT NULL,
+    version     INTEGER NOT NULL,
+    text        TEXT NOT NULL CHECK (length(trim(text)) > 0 AND length(text) <= 200),
+    is_correct  INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
+    position    INTEGER NOT NULL CHECK (position BETWEEN 1 AND 3),
+    FOREIGN KEY (question_id, version) REFERENCES question_version (question_id, version),
+    UNIQUE (question_id, version, position),
+    UNIQUE (question_id, version, text)
+);
+
+CREATE TABLE series_entry (
+    id          TEXT PRIMARY KEY,
+    question_id TEXT NOT NULL,
+    version     INTEGER NOT NULL,
+    number      INTEGER NOT NULL CHECK (number BETWEEN 0 AND 999999),
+    has_plus    INTEGER NOT NULL CHECK (has_plus IN (0, 1)),
+    position    INTEGER NOT NULL CHECK (position BETWEEN 1 AND 10),
+    FOREIGN KEY (question_id, version) REFERENCES question_version (question_id, version),
+    UNIQUE (question_id, version, number, has_plus),
+    UNIQUE (question_id, version, position)
+);
+
+INSERT INTO question (id, type, current_version, created_at, created_by)
+SELECT id, 'multiple-choice', 1, created_at, created_by FROM question_old;
+INSERT INTO question_version (question_id, version, text, created_at, created_by)
+SELECT id, 1, text, created_at, created_by FROM question_old;
+INSERT INTO mc_option (id, question_id, version, text, is_correct, position)
+SELECT id, question_id, 1, text, is_correct, position FROM answer_option_old;
+
+DROP TABLE answer_option_old;
+DROP TABLE question_old;
+"""
+
+MIGRATIONS = [M1, M2, M3]

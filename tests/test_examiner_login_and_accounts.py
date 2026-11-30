@@ -280,7 +280,10 @@ def test_removed_examiner_keeps_their_history(admin_client, make_examiner, app, 
     )
     admin_client.post(f"/examiners/{bram['id']}/remove")
 
-    rows = query("SELECT q.text, e.name FROM question q JOIN examiner e ON e.id = q.created_by")
+    rows = query(
+        "SELECT v.text, e.name FROM question q JOIN question_version v ON v.question_id = q.id "
+        "JOIN examiner e ON e.id = q.created_by"
+    )
     assert rows == [("Q", "Bram Jansen")]
 
 

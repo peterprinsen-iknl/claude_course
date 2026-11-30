@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Add {{ kind_label }} question{% endblock %}
+{% block content %}
+  <h1>Add {{ kind_label }} question</h1>
+  <p><a href="{{ url_for('questions.question_list') }}">Back to the question bank</a></p>
+
+  <form method="post" novalidate id="question-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="form_token" value="{{ form_token }}">
+
+    <label for="question_text">Question</label>
+    <textarea id="question_text" name="question_text" rows="3" maxlength="{{ limits.question }}"
+              class="{{ 'invalid' if errors.text }}">{{ form.text }}</textarea>
+    {% if errors.text %}<p class="error">{{ errors.text }}</p>{% endif %}
+
+    {% if kind == 'multiple-choice' %}
+      <fieldset style="border:0; padding:0; margin-top:1rem;">
+        <legend style="font-weight:600;">Answer options (mark the correct one)</legend>
+        {% for i in (1, 2, 3) %}
+          <div style="display:flex; gap:.5rem; align-items:center; margin-top:.5rem;">
+            <input type="radio" name="correct" value="{{ i }}" id="correct_{{ i }}"
+                   aria-label="Option {{ i }} is correct"
+                   {{ 'checked' if form.correct == i|string }}>
+            <input type="text" name="option_{{ i }}" id="option_{{ i }}" maxlength="{{ limits.option }}"
+                   aria-label="Option {{ i }}" class="{{ 'invalid' if errors['option_' ~ i] }}"
+                   value="{{ form.options[i - 1] if form.options else '' }}">
+          </div>
+          {% if errors['option_' ~ i] %}<p class="error">{{ errors['option_' ~ i] }}</p>{% endif %}
+        {% endfor %}
+        {% if errors.correct %}<p class="error">{{ errors.correct }}</p>{% endif %}
+      </fieldset>
+    {% else %}
+      <label for="series">Correct series of numbers</label>
+      <input type="text" id="series" name="series" value="{{ form.series }}"
+             class="{{ 'invalid' if errors.series }}" placeholder="60, 65, 70, 70+">
+      <p class="muted">Whole numbers separated by commas, with an optional + (70+ is not the same as 70). At most 10 numbers, no duplicates. The question is worth 4 points; each error costs 1 point.</p>
+      {% if errors.series %}<p class="error">{{ errors.series }}</p>{% endif %}
+    {% endif %}
+
+    <button type="submit">Save question</button>
+  </form>
+
+  <script>
+    // Prevent double submits: disable the button after the first click.
+    document.getElementById('question-form').addEventListener('submit', function (e) {
+      var button = this.querySelector('button[type=submit]');
+      if (button.disabled) { e.preventDefault(); return; }
+      setTimeout(function () { button.disabled = true; }, 0);
+    });
+  </script>
+{% endblock %}

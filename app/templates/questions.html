@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Questions{% endblock %}
+{% block content %}
+<h1>Question bank</h1>
+<p>
+  <a href="{{ url_for('questions.new_multiple_choice') }}">Add multiple-choice question</a> |
+  <a href="{{ url_for('questions.new_open') }}">Add open question</a>
+</p>
+{% if questions %}
+<table>
+  <thead><tr><th>Question</th><th>Type</th><th>Created by</th><th>Version</th><th></th></tr></thead>
+  <tbody>
+  {% for q in questions %}
+    <tr>
+      <td>{{ q.text }}</td>
+      <td>{{ kind_labels[q.type] }}</td>
+      <td>{{ q.created_by_name }}</td>
+      <td>{{ q.current_version }}</td>
+      <td></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">There are no questions yet.</p>
+{% endif %}
+{% endblock %}

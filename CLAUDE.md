@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository state
 
-This is a course/lab workspace. The product is defined in specs; implementation has started (spec 001 only). It contains:
+This is a course/lab workspace. The product is defined in specs; implementation is in progress (see Implementation status). It contains:
 
 - `app/` — the Flask application (`create_app` in `app/__init__.py`; SQLite via `app/db.py`; templates in `app/templates/`).
 - `tests/` — pytest acceptance tests, named after the spec they cover.
@@ -27,7 +27,7 @@ There is no lint command.
 
 Implementation status and conventions:
 
-- Implemented: spec 001 (add multiple-choice question) at `/questions/multiple-choice/new`.
+- Implemented: specs 001 (add multiple-choice question), 002 (add open number-series question) and 007 (login and accounts). Questions are versioned (`question`, `question_version`, `mc_option`, `series_entry`; `app/qbank.py`), so later specs can refer to the exact version a candidate was given. Open-question scoring is in `app/series.py`.
 - **Auth** (spec 007): `app/auth.py` has login, server-side sessions (8 h max / 60 min idle), lockout and the decorators `@examiner_required` / `@admin_required`; `current_user()` gives the acting examiner. `app/accounts.py` handles adding/removing examiners and the set-password link. Candidates have no account and never touch this code.
 - **First administrator**: `venv/Scripts/python -m flask --app app create-admin` (prompts for name, email, password). Nothing in the web UI can create an administrator.
 - **Migrations**: `app/migrations.py` is an ordered list; `PRAGMA user_version` records how many are applied. Append new migrations, never edit committed ones. Use `transaction()` from `app/db.py` for multi-statement writes (the connection is in autocommit mode).
