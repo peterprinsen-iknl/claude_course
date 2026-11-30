@@ -167,3 +167,80 @@ def list_questions():
             WHERE q.deleted_at IS NULL
             ORDER BY q.created_at DESC, q.id"""
     ).fetchall()
+
+
+# --- Editing and deleting (spec 003) -------------------------------------------
+
+
+class VersionConflict(Exception):
+    """The question was changed by someone else after the edit form was opened."""
+
+    def __init__(self, current_version):
+        super().__init__(f"question is at version {current_version}")
+        self.current_version = current_version
+
+
+def content_of(question):
+    """Comparable content of a loaded question: what an edit may change."""
+    if question["kind"] == MULTIPLE_CHOICE:
+        texts = [o["text"] for o in question["options"]]
+        correct = next(o["position"] for o in question["options"] if o["is_correct"])
+        return (question["text"], texts, correct)
+    return (question["text"], list(question["series"]))
+
+
+def update_question(question_id, base_version, text, content, edited_by):
+    """Save an edit as a new version. Returns "updated", or "unchanged" when nothing differs.
+
+    Earlier versions are never touched: answers already given keep the version they were given.
+    Raises VersionConflict when the question moved on since `base_version`.
+    """
+    with transaction() as db:
+        row = db.execute(
+            "SELECT type, current_version FROM question WHERE id = ? AND deleted_at IS NULL", (question_id,)
+        ).fetchone()
+        if row is None:
+            raise LookupError(question_id)
+        if row["current_version"] != base_version:
+            raise VersionConflict(row["current_version"])
+
+        current = load_version(question_id, base_version, db)
+        if row["type"] == MULTIPLE_CHOICE:
+            options, correct = content
+            new_content = (text.strip(), [o.strip() for o in options], correct)
+        else:
+            new_content = (text.strip(), list(content))
+        if new_content == content_of(current):
+            return "unchanged"
+
+        version = base_version + 1
+        _insert_version(db, question_id, version, row["type"], text, content, edited_by)
+        db.execute("UPDATE question SET current_version = ? WHERE id = ?", (version, question_id))
+    return "updated"
+
+
+def answered_count(question_id, db=None):
+    """How many candidates answered this question (in any version, in progress or submitted)."""
+    return (db or get_db()).execute(
+        """SELECT count(*) FROM answer a JOIN attempt_question aq ON aq.id = a.attempt_question_id
+            WHERE aq.question_id = ?""",
+        (question_id,),
+    ).fetchone()[0]
+
+
+def delete_question(question_id):
+    """Soft delete: the question leaves the bank and new exams, its versions stay for answers and results.
+
+    Returns False when it did not exist or was already deleted (callers treat that as success).
+    """
+    with transaction() as db:
+        return (
+            db.execute(
+                "UPDATE question SET deleted_at = ? WHERE id = ? AND deleted_at IS NULL", (clock.iso(), question_id)
+            ).rowcount
+            == 1
+        )
+
+
+def question_exists(question_id):
+    return get_db().execute("SELECT 1 FROM question WHERE id = ?", (question_id,)).fetchone() is not None

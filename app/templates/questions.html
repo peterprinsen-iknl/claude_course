@@ -16,7 +16,10 @@
       <td>{{ kind_labels[q.type] }}</td>
       <td>{{ q.created_by_name }}</td>
       <td>{{ q.current_version }}</td>
-      <td></td>
+      <td>
+        <a href="{{ url_for('questions.edit', question_id=q.id) }}">Edit</a>
+        <a href="{{ url_for('questions.delete', question_id=q.id) }}">Delete</a>
+      </td>
     </tr>
   {% endfor %}
   </tbody>

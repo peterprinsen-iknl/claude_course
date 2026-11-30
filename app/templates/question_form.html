@@ -1,12 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Add {{ kind_label }} question{% endblock %}
+{% block title %}{{ 'Edit' if mode == 'edit' else 'Add' }} {{ kind_label }} question{% endblock %}
 {% block content %}
-  <h1>Add {{ kind_label }} question</h1>
+  <h1>{{ 'Edit' if mode == 'edit' else 'Add' }} {{ kind_label }} question</h1>
   <p><a href="{{ url_for('questions.question_list') }}">Back to the question bank</a></p>
+
+  {% if mode == 'edit' %}
+    <p class="muted">Changes are saved as a new version and apply to exams that start from now on. Candidates who already answered keep the question as they saw it, and their scores do not change.</p>
+    {% if answered %}
+      <p class="flash error" role="alert">{{ answered }} answer{{ '' if answered == 1 else 's' }} already given to this question. Existing answers and scores stay as they are.</p>
+    {% endif %}
+  {% endif %}
 
   <form method="post" novalidate id="question-form">
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="form_token" value="{{ form_token }}">
+    {% if mode == 'edit' %}<input type="hidden" name="base_version" value="{{ base_version }}">{% endif %}
+    {% if errors.general %}<p class="error" role="alert">{{ errors.general }}</p>{% endif %}
 
     <label for="question_text">Question</label>
     <textarea id="question_text" name="question_text" rows="3" maxlength="{{ limits.question }}"
@@ -37,7 +46,7 @@
       {% if errors.series %}<p class="error">{{ errors.series }}</p>{% endif %}
     {% endif %}
 
-    <button type="submit">Save question</button>
+    <button type="submit">{{ 'Save changes' if mode == 'edit' else 'Save question' }}</button>
   </form>
 
   <script>

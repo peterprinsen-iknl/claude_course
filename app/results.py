@@ -3,7 +3,6 @@
 
 import csv
 import io
-import json
 
 from flask import Blueprint, Response, abort, flash, redirect, render_template, request, url_for
 
