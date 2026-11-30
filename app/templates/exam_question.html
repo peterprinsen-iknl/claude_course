@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Question {{ position }} of {{ total }}{% endblock %}
+{% block head %}
+  <style>
+    .qnav { display: flex; flex-wrap: wrap; gap: .35rem; margin: 1rem 0; }
+    .qnav button { margin: 0; padding: .3rem .6rem; min-width: 2.4rem; }
+    .qnav button.answered { background: #e6f4ea; }
+    .qnav button.current { border: 2px solid #1a73e8; font-weight: 700; }
+    .choice { display: block; font-weight: normal; padding: .5rem; border: 1px solid #ccc; border-radius: 4px; margin-top: .5rem; }
+  </style>
+{% endblock %}
+{% block content %}
+<p class="muted"><span id="progress">{{ answered }} of {{ total }} answered</span> &middot; Question {{ position }} of {{ total }}</p>
+
+<form method="post" action="{{ url_for('exam.save_and_go', token=token, position=position) }}" id="exam-form" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <h1 style="font-size:1.3rem">{{ question.text }}</h1>
+
+  {% if question.kind == 'multiple-choice' %}
+    <fieldset style="border:0; padding:0;">
+      <legend class="muted">Choose one answer</legend>
+      {% for option in question.options %}
+        <label class="choice">
+          <input type="radio" name="answer" value="{{ option.id }}" {{ 'checked' if option.selected }}>
+          {{ option.text }}
+        </label>
+      {% endfor %}
+    </fieldset>
+  {% else %}
+    <label for="series">Your answer: whole numbers separated by commas</label>
+    <input type="text" id="series" name="series" value="{{ question.series_value }}" autocomplete="off"
+           placeholder="60, 65, 70+" class="{{ 'invalid' if error }}" aria-describedby="answer-error">
+  {% endif %}
+
+  <p class="error" id="answer-error" role="alert">{{ error or '' }}</p>
+  <p class="muted" id="save-status" role="status" aria-live="polite">Your answer is saved automatically.</p>
+
+  <div>
+    {% if position > 1 %}<button type="submit" name="goto" value="{{ position - 1 }}">Previous</button>{% endif %}
+    {% if position < total %}<button type="submit" name="goto" value="{{ position + 1 }}">Next</button>{% endif %}
+    <button type="submit" name="goto" value="review">Review and submit</button>
+  </div>
+
+  <div class="qnav" role="navigation" aria-label="Questions">
+    {% for q in questions %}
+      <button type="submit" name="goto" value="{{ q.position }}"
+              class="{{ 'answered' if q.answered }} {{ 'current' if q.position == position }}"
+              aria-label="Question {{ q.position }}{{ ', answered' if q.answered else ', not answered' }}"
+              {{ 'aria-current=page' if q.position == position }}>{{ q.position }}{{ ' ✓' if q.answered }}</button>
+    {% endfor %}
+  </div>
+</form>
+
+<script>
+  (function () {
+    var form = document.getElementById('exam-form');
+    var statusEl = document.getElementById('save-status');
+    var errorEl = document.getElementById('answer-error');
+    var progressEl = document.getElementById('progress');
+    var csrf = form.querySelector('input[name=csrf_token]').value;
+    var url = {{ url_for('exam.save_answer', token=token, position=position)|tojson }};
+    var series = form.querySelector('input[name=series]');
+    var timer = null, inFlight = false, dirty = false, retryTimer = null;
+
+    function body() {
+      var data = new FormData();
+      var checked = form.querySelector('input[name=answer]:checked');
+      if (checked) data.append('answer', checked.value);
+      if (series) data.append('series', series.value);
+      return data;
+    }
+
+    function save() {
+      clearTimeout(timer);
+      clearTimeout(retryTimer);
+      if (inFlight) { dirty = true; return; }
+      inFlight = true; dirty = false;
+      statusEl.textContent = 'Saving…';
+      fetch(url, { method: 'POST', body: body(), headers: { 'X-CSRF-Token': csrf }, credentials: 'same-origin' })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok, status: response.status, data: data }; });
+        })
+        .then(function (result) {
+          inFlight = false;
+          if (result.ok) {
+            errorEl.textContent = '';
+            statusEl.textContent = 'Saved';
+            progressEl.textContent = result.data.answered + ' of ' + result.data.total + ' answered';
+            if (series) series.classList.remove('invalid');
+            if (dirty) save();
+          } else if (result.status === 422) {
+            // Invalid input stays on screen and is flagged; it is saved as soon as it is valid.
+            errorEl.textContent = result.data.error;
+            statusEl.textContent = 'Not saved yet';
+            if (series) series.classList.add('invalid');
+          } else {
+            window.location.reload(); // withdrawn or already submitted: the page explains
+          }
+        })
+        .catch(function () {
+          inFlight = false;
+          statusEl.textContent = 'Connection lost. Your answer stays here and is saved automatically when the connection returns.';
+          retryTimer = setTimeout(save, 5000);
+        });
+    }
+
+    form.addEventListener('change', save);
+    if (series) {
+      series.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(save, 600); });
+      series.addEventListener('blur', save);
+    }
+    window.addEventListener('online', save);
+  })();
+</script>
+{% endblock %}

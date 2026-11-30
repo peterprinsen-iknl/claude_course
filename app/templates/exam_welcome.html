@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<h1>Welcome, {{ invite.candidate_name }}</h1>
+<p>This is the online exam on the IWF Technical Competition Rules and Regulations (TCRR).</p>
+
+<h2>How it works</h2>
+<ul>
+  <li>The exam has <strong>{{ question_count }}</strong> question{{ '' if question_count == 1 else 's' }}.</li>
+  <li><strong>There is no time limit.</strong> Take the time you need.</li>
+  <li>You have <strong>one attempt</strong>. After you submit, you cannot change your answers.</li>
+  <li>Multiple-choice questions have three options and exactly one is correct.</li>
+  <li>Some questions ask for a series of numbers. Enter whole numbers separated by commas, with an optional <code>+</code>, for example <code>60, 65, 70, 70+</code>. Every wrong, missing or extra number costs points.</li>
+  <li>Your answers are saved automatically. If your connection drops or you close the page, open the same link again to continue where you stopped, on any device.</li>
+  <li>You can go back to any question and leave questions blank. Before you submit you see which questions are still unanswered.</li>
+  <li>You will not see your result straight away. The examiner releases it later.</li>
+</ul>
+
+<form method="post" action="{{ url_for('exam.start', token=invite.token) }}" id="start-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Start exam</button>
+</form>
+<script>
+  document.getElementById('start-form').addEventListener('submit', function (e) {
+    var button = this.querySelector('button[type=submit]');
+    if (button.disabled) { e.preventDefault(); return; }
+    setTimeout(function () { button.disabled = true; }, 0);
+  });
+</script>
+{% endblock %}

@@ -148,4 +148,37 @@ CREATE TABLE invite (
 CREATE UNIQUE INDEX invite_one_active_per_email ON invite (candidate_email) WHERE status IN ('invited', 'started');
 """
 
-MIGRATIONS = [M1, M2, M3, M4]
+# 5: spec 005 - taking the exam
+M5 = """
+CREATE TABLE exam_attempt (
+    id           TEXT PRIMARY KEY,
+    invite_id    TEXT NOT NULL UNIQUE REFERENCES invite (id),  -- one attempt per invite
+    started_at   TEXT NOT NULL,
+    submitted_at TEXT
+);
+
+-- A question as presented to this candidate: version, order and option order are fixed at the start.
+CREATE TABLE attempt_question (
+    id               TEXT PRIMARY KEY,
+    attempt_id       TEXT NOT NULL REFERENCES exam_attempt (id),
+    question_id      TEXT NOT NULL,
+    question_version INTEGER NOT NULL,
+    position         INTEGER NOT NULL CHECK (position >= 1),
+    option_order     TEXT,  -- JSON list of option ids (multiple-choice only)
+    FOREIGN KEY (question_id, question_version) REFERENCES question_version (question_id, version),
+    UNIQUE (attempt_id, position),
+    UNIQUE (attempt_id, question_id)
+);
+
+-- No row means the question is unanswered.
+CREATE TABLE answer (
+    id                 TEXT PRIMARY KEY,
+    attempt_question_id TEXT NOT NULL UNIQUE REFERENCES attempt_question (id),
+    selected_option_id TEXT REFERENCES mc_option (id),
+    entries            TEXT,  -- JSON [[number, hasPlus], ...] (open questions only)
+    updated_at         TEXT NOT NULL,
+    CHECK ((selected_option_id IS NULL) <> (entries IS NULL))
+);
+"""
+
+MIGRATIONS = [M1, M2, M3, M4, M5]

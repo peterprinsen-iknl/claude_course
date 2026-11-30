@@ -117,3 +117,60 @@ def link_in(message):
 
 def path_of(url):
     return re.sub(r"^https?://[^/]+", "", url)
+
+
+# --- Helpers for exam tests: data is created directly, bypassing the examiner UI ---------
+
+
+@pytest.fixture
+def add_mc(app, examiner):
+    """add_mc("text", correct=2) -> question id; options are "<text> A/B/C"."""
+    from app import qbank
+
+    def make(text, correct=1):
+        with app.app_context():
+            return qbank.create_question(
+                qbank.MULTIPLE_CHOICE, text, ([f"{text} A", f"{text} B", f"{text} C"], correct), examiner["id"]
+            )
+
+    return make
+
+
+@pytest.fixture
+def add_open(app, examiner):
+    """add_open("text", "60, 65, 70+") -> question id."""
+    from app import qbank
+    from app.series import parse_series
+
+    def make(text, series):
+        entries, error = parse_series(series)
+        assert error is None
+        with app.app_context():
+            return qbank.create_question(qbank.OPEN, text, entries, examiner["id"])
+
+    return make
+
+
+@pytest.fixture
+def make_invite(app, examiner):
+    def make(token="tok-" + uuid.uuid4().hex, name="Jan de Vries", email=None, status="invited"):
+        email = email or f"{uuid.uuid4().hex[:8]}@example.com"
+        with app.app_context():
+            get_db().execute(
+                """INSERT INTO invite (id, candidate_name, candidate_email, token, status, created_by, created_at)
+                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                (str(uuid.uuid4()), name, email, token, status, examiner["id"], clock.iso()),
+            )
+        return token
+
+    return make
+
+
+def option_ids(app, question_id, version=1):
+    with app.app_context():
+        return {
+            row["text"]: row["id"]
+            for row in get_db().execute(
+                "SELECT id, text FROM mc_option WHERE question_id = ? AND version = ?", (question_id, version)
+            )
+        }

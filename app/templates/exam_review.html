@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Review and submit{% endblock %}
+{% block content %}
+<h1>Review and submit</h1>
+{% if unanswered %}
+  <p class="flash error" role="alert">
+    You have not answered {{ unanswered|length }} of {{ total }} question{{ '' if unanswered|length == 1 else 's' }}:
+    {% for position in unanswered %}<a href="{{ url_for('exam.question', token=token, position=position) }}">{{ position }}</a>{{ ', ' if not loop.last }}{% endfor %}.
+    Unanswered questions score no points.
+  </p>
+{% else %}
+  <p>You answered all {{ total }} questions.</p>
+{% endif %}
+<p><strong>After you submit you cannot change your answers.</strong></p>
+
+<form method="post" action="{{ url_for('exam.submit', token=token) }}" id="submit-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Submit exam</button>
+  <a href="{{ url_for('exam.question', token=token, position=unanswered[0] if unanswered else 1) }}">Go back to the questions</a>
+</form>
+<script>
+  document.getElementById('submit-form').addEventListener('submit', function (e) {
+    var button = this.querySelector('button[type=submit]');
+    if (button.disabled) { e.preventDefault(); return; }
+    setTimeout(function () { button.disabled = true; }, 0);
+  });
+</script>
+{% endblock %}
