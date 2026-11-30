@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add multiple-choice question</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    textarea, input[type=text] { width: 100%; box-sizing: border-box; padding: .5rem; }
+    .option { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; }
+    .option input[type=text] { flex: 1; }
+    .error { color: #b00020; margin: .25rem 0 0; }
+    .invalid { border: 2px solid #b00020; }
+    .flash { padding: .75rem; margin: 1rem 0; border-radius: 4px; }
+    .flash.success { background: #e6f4ea; }
+    .flash.info { background: #e8f0fe; }
+    button { margin-top: 1.5rem; padding: .6rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Add multiple-choice question</h1>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" role="status">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  <form method="post" novalidate>
+    <input type="hidden" name="form_token" value="{{ session['form_token'] }}">
+
+    <label for="question_text">Question</label>
+    <textarea id="question_text" name="question_text" rows="3" maxlength="{{ limits.question }}"
+              class="{{ 'invalid' if errors.text }}">{{ form.text }}</textarea>
+    {% if errors.text %}<p class="error">{{ errors.text }}</p>{% endif %}
+
+    <fieldset style="border:0; padding:0; margin-top:1rem;">
+      <legend style="font-weight:600;">Answer options (mark the correct one)</legend>
+      {% for i in (1, 2, 3) %}
+        <div class="option">
+          <input type="radio" name="correct" value="{{ i }}" id="correct_{{ i }}"
+                 aria-label="Option {{ i }} is correct"
+                 {{ 'checked' if form.correct == i|string }}>
+          <input type="text" name="option_{{ i }}" id="option_{{ i }}" maxlength="{{ limits.option }}"
+                 aria-label="Option {{ i }}" class="{{ 'invalid' if errors['option_' ~ i] }}"
+                 value="{{ form.options[i - 1] if form.options else '' }}">
+        </div>
+        {% if errors['option_' ~ i] %}<p class="error">{{ errors['option_' ~ i] }}</p>{% endif %}
+      {% endfor %}
+      {% if errors.correct %}<p class="error">{{ errors.correct }}</p>{% endif %}
+    </fieldset>
+
+    <button type="submit">Save question</button>
+  </form>
+
+  <script>
+    // Prevent double submits: disable the button after the first click.
+    document.querySelector('form').addEventListener('submit', function (e) {
+      var button = this.querySelector('button[type=submit]');
+      if (button.disabled) { e.preventDefault(); return; }
+      setTimeout(function () { button.disabled = true; }, 0);
+    });
+  </script>
+</body>
+</html>

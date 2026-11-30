@@ -1,2 +1,6 @@
 venv/
 .claude/settings.local.json
+instance/
+__pycache__/
+.pytest_cache/
+*.sqlite
