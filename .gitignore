@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 *.sqlite
 docs/source/*.pdf
+node_modules/
+e2e/test-results/
+e2e/playwright-report/
+.playwright-mcp/
