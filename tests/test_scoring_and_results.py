@@ -416,3 +416,92 @@ def test_scoring_happens_exactly_when_the_exam_is_submitted(app, exam, query):
     client.post(f"/exam/{token}/submit")  # double click
     assert query("SELECT count(*) FROM question_score") == [(6,)]
     assert query("SELECT count(*) FROM attempt_result") == [(1,)]
+
+
+# --- spec 009: questions answered correctly are highlighted on the review page -----------
+
+
+def sections(page):
+    """{question position: section class} for every question block on the review page."""
+    import re
+
+    return {
+        int(position): classes
+        for classes, position in re.findall(r'<section class="([^"]*)" data-position="(\d+)"', page)
+    }
+
+
+def position_in_review(query, bank, key, aid):
+    return query(
+        "SELECT position FROM attempt_question WHERE question_id = ? AND attempt_id = ?", bank[key][0], aid
+    )[0][0]
+
+
+def test_fully_correct_questions_are_light_green_with_a_label(app, examiner_client, exam, bank, query):
+    exam({"mc1": "A", "mc2": "B", "open": "7391, 7392+"})  # mc1 and the open question are right, mc2 is wrong
+    aid = attempt_id(query)
+    page = examiner_client.get(f"/results/{aid}").get_data(as_text=True)
+    found = sections(page)
+    assert "full-marks" in found[position_in_review(query, bank, "mc1", aid)]
+    assert "full-marks" in found[position_in_review(query, bank, "open", aid)]
+    assert "full-marks" not in found[position_in_review(query, bank, "mc2", aid)]
+    assert page.count("Full marks</p>") == 2  # the label does not rely on colour alone
+    assert "#e0f4e0" in page  # the light green
+
+
+def test_wrong_partial_and_blank_questions_are_not_highlighted(app, examiner_client, exam, bank, query):
+    exam({"mc1": "B", "open": "7391"})  # wrong; partial credit (3 of 4); the other questions are blank
+    aid = attempt_id(query)
+    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert len(found) == 6
+    assert all("full-marks" not in classes for classes in found.values())
+
+
+def test_the_highlight_follows_overrides(app, examiner_client, exam, bank, query):
+    exam({"mc1": "A", "mc2": "B"})  # mc1 right, mc2 wrong
+    aid = attempt_id(query)
+    right, wrong = item_id(query, bank, "mc1"), item_id(query, bank, "mc2")
+    p_right, p_wrong = position_in_review(query, bank, "mc1", aid), position_in_review(query, bank, "mc2", aid)
+
+    override(examiner_client, aid, wrong, 1, rev=revision(query, wrong))  # up to full marks
+    override(examiner_client, aid, right, 0, rev=revision(query, right))  # down to zero
+    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert "full-marks" in found[p_wrong] and "full-marks" not in found[p_right]
+
+    examiner_client.post(f"/results/{aid}/questions/{wrong}/override/remove")  # back to the automatic score
+    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert "full-marks" not in found[p_wrong]
+
+
+def test_true_false_questions_are_highlighted_too(app, examiner_client, add_tf_for_review, make_invite, query):
+    qid = add_tf_for_review("Highlighted statement", True)
+    token = make_invite(token="tf-highlight")
+    candidate = app.test_client()
+    candidate.post(f"/exam/{token}/start")
+    from app.db import get_db
+
+    with app.app_context():
+        position = get_db().execute("SELECT position FROM attempt_question WHERE question_id = ?", (qid,)).fetchone()[0]
+    candidate.post(f"/exam/{token}/answers/{position}", data={"answer": option_ids(app, qid)["True"]})
+    candidate.post(f"/exam/{token}/submit")
+    aid = attempt_id(query)
+    found = sections(examiner_client.get(f"/results/{aid}").get_data(as_text=True))
+    assert "full-marks" in found[position]
+
+
+def test_candidates_never_see_the_highlight(app, examiner_client, exam, query):
+    token, candidate = exam(ALL_RIGHT)
+    examiner_client.post(f"/results/{attempt_id(query)}/release")
+    body = candidate.get(f"/exam/{token}").get_data(as_text=True)
+    assert "full-marks" not in body and "#e0f4e0" not in body
+
+
+@pytest.fixture
+def add_tf_for_review(app, examiner):
+    from app import qbank
+
+    def make(text, correct):
+        with app.app_context():
+            return qbank.create_question(qbank.TRUE_FALSE, text, correct, examiner["id"])
+
+    return make

@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Review {{ attempt.candidate_name }}{% endblock %}
+{% block head %}
+  <style>
+    /* Full marks: light green with dark text (contrast well above 4.5:1). */
+    .question-result { border-top: 1px solid #ccc; margin-top: 1.5rem; padding: .5rem .75rem; }
+    .question-result.full-marks { background: #e0f4e0; border-left: 5px solid #2e7d32; color: #111; }
+    .full-marks-label { font-weight: 600; color: #1b5e20; }
+  </style>
+{% endblock %}
 {% block content %}
 <h1>{{ attempt.candidate_name }}</h1>
 <p class="muted">{{ attempt.candidate_email }} &middot; <a href="{{ url_for('results.overview') }}">Back to the overview</a></p>
@@ -26,8 +34,9 @@
 </p>
 
 {% for item in items %}
-<section style="border-top:1px solid #ccc; margin-top:1.5rem; padding-top:.5rem;">
+<section class="question-result{{ ' full-marks' if item.final == item.max_score }}" data-position="{{ item.position }}">
   <h2 style="font-size:1.1rem">Question {{ item.position }}: {{ item.text }}</h2>
+  {% if item.final == item.max_score %}<p class="full-marks-label">&#10003; Full marks</p>{% endif %}
   <table>
     <tr><th scope="row">Candidate's answer</th><td>{{ item.given if item.given else '(no answer)' }}</td></tr>
     <tr><th scope="row">Correct answer</th><td>{{ item.correct }}</td></tr>

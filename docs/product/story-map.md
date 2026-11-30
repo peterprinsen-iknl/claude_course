@@ -45,3 +45,4 @@ Two equal users: the examiner (federation administrator) who builds the exam, gr
 | 015 | As an examiner, I can see an overview of all candidates' scores, with filter, sort and CSV export. |
 | 016 | As an examiner, I can see whether a candidate passed, with the pass mark fixed at 80%.        |
 | 017 | As a candidate, I can see my final result once the examiner has finished grading.             |
+| 021 | As an examiner, I can see at a glance which questions the candidate answered correctly, because they are highlighted in light green. |

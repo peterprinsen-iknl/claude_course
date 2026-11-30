@@ -65,6 +65,7 @@ Domain decisions that hold across specs:
 | 006 | 012-017 | Scoring, review and results |
 | 007 | 018, 019 | Examiner login and accounts |
 | 008 | 020 | Add true/false question |
+| 009 | 021 | Highlight correctly answered questions in the review |
 
 When a decision changes, update the story map and every spec that mentions it (specs cross-reference each other).
 
