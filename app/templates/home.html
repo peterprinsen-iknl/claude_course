@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<h1>TCRR referee exam</h1>
+<p>Welcome, {{ user.name }}.</p>
+<ul>
+  {% for label, endpoint in nav_links if endpoint != 'home' %}
+    <li><a href="{{ url_for(endpoint) }}">{{ label }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

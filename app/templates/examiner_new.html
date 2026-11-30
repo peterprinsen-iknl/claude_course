@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Add examiner{% endblock %}
+{% block content %}
+<h1>Add examiner</h1>
+<p class="muted">The examiner receives an email with a link to set their own password.</p>
+<form method="post" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="form_token" value="{{ form_token }}">
+  <label for="name">Name</label>
+  <input type="text" id="name" name="name" maxlength="200" value="{{ form.name }}" class="{{ 'invalid' if errors.name }}">
+  {% if errors.name %}<p class="error">{{ errors.name }}</p>{% endif %}
+  <label for="email">Email</label>
+  <input type="email" id="email" name="email" maxlength="254" value="{{ form.email }}" class="{{ 'invalid' if errors.email }}">
+  {% if errors.email %}<p class="error">{{ errors.email }}</p>{% endif %}
+  <button type="submit">Add and send email</button>
+</form>
+{% endblock %}

@@ -2,32 +2,15 @@ import sqlite3
 
 from flask import current_app, g
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS question (
-    id         TEXT PRIMARY KEY,
-    type       TEXT NOT NULL CHECK (type IN ('multiple-choice')),
-    text       TEXT NOT NULL CHECK (length(trim(text)) > 0 AND length(text) <= 500),
-    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
-    created_by TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS answer_option (
-    id          TEXT PRIMARY KEY,
-    question_id TEXT NOT NULL REFERENCES question (id) ON DELETE CASCADE,
-    text        TEXT NOT NULL CHECK (length(trim(text)) > 0 AND length(text) <= 200),
-    is_correct  INTEGER NOT NULL CHECK (is_correct IN (0, 1)),
-    position    INTEGER NOT NULL CHECK (position BETWEEN 1 AND 3),
-    UNIQUE (question_id, position),
-    UNIQUE (question_id, text)
-);
-"""
+from .migrations import MIGRATIONS
 
 
 def get_db():
     if "db" not in g:
-        g.db = sqlite3.connect(current_app.config["DATABASE"])
+        g.db = sqlite3.connect(current_app.config["DATABASE"], isolation_level=None)
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
+        g.db.execute("PRAGMA busy_timeout = 5000")
     return g.db
 
 
@@ -37,8 +20,27 @@ def close_db(_exc=None):
         conn.close()
 
 
+class transaction:
+    """`with transaction() as db:` runs one atomic unit of work.
+
+    Uses BEGIN IMMEDIATE so concurrent writers queue up instead of both reading stale state.
+    """
+
+    def __enter__(self):
+        self.db = get_db()
+        self.db.execute("BEGIN IMMEDIATE")
+        return self.db
+
+    def __exit__(self, exc_type, exc, tb):
+        self.db.execute("ROLLBACK" if exc_type else "COMMIT")
+        return False
+
+
 def init_db():
-    get_db().executescript(SCHEMA)
+    db = get_db()
+    applied = db.execute("PRAGMA user_version").fetchone()[0]
+    for number, script in enumerate(MIGRATIONS[applied:], start=applied + 1):
+        db.executescript(f"BEGIN;\n{script}\nPRAGMA user_version = {number};\nCOMMIT;")
 
 
 def init_app(app):

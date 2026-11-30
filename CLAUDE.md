@@ -28,7 +28,11 @@ There is no lint command.
 Implementation status and conventions:
 
 - Implemented: spec 001 (add multiple-choice question) at `/questions/multiple-choice/new`.
-- **Placeholder auth**: real examiner login (spec 007) is not built. `app/auth.py` provides `current_user()` and `@examiner_required`, backed by a dev-only session role set at `/dev/login/<examiner|administrator|candidate>` (enabled by the `DEV_LOGIN` config). Replace that module when implementing spec 007; other code should only use `current_user()` / `examiner_required`.
+- **Auth** (spec 007): `app/auth.py` has login, server-side sessions (8 h max / 60 min idle), lockout and the decorators `@examiner_required` / `@admin_required`; `current_user()` gives the acting examiner. `app/accounts.py` handles adding/removing examiners and the set-password link. Candidates have no account and never touch this code.
+- **First administrator**: `venv/Scripts/python -m flask --app app create-admin` (prompts for name, email, password). Nothing in the web UI can create an administrator.
+- **Migrations**: `app/migrations.py` is an ordered list; `PRAGMA user_version` records how many are applied. Append new migrations, never edit committed ones. Use `transaction()` from `app/db.py` for multi-statement writes (the connection is in autocommit mode).
+- **Email**: `app/mail.py`. Without `MAIL_SERVER` mail is only logged and kept in `app.extensions["outbox"]` (tests read it). Set `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM`, `MAIL_USE_TLS=1` for real delivery, `BASE_URL` for the host used in email links, and `SESSION_COOKIE_SECURE=1` when served over https.
+- **Tests**: `tests/conftest.py` provides `app`, `client`, `examiner_client`, `admin_client`, `make_examiner`, `outbox`, `query` and `fake_clock`. CSRF is disabled in tests except where a test enables it. Use `app.test_cli_runner()` for CLI tests, not `click.testing.CliRunner`.
 - Domain rules (3 options, one correct, unique options, length limits) are checked in `app/questions.py` and enforced again by the SQLite schema in `app/db.py`.
 
 ## Product: TCRR referee exam

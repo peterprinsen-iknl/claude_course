@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Examiners{% endblock %}
+{% block content %}
+<h1>Examiners</h1>
+<p><a href="{{ url_for('accounts.examiner_new') }}">Add examiner</a></p>
+<table>
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for e in examiners %}
+    <tr>
+      <td>{{ e.name }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.role }}</td>
+      <td>{{ e.status }}</td>
+      <td>
+        {% if e.status == 'invited' %}
+          <form method="post" action="{{ url_for('accounts.examiner_resend', examiner_id=e.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Resend email</button>
+          </form>
+        {% endif %}
+        {% if e.id != user.id %}
+          <a href="{{ url_for('accounts.examiner_remove', examiner_id=e.id) }}">Remove</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

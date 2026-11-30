@@ -1,33 +1,10 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Add multiple-choice question</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-    label { display: block; font-weight: 600; margin-top: 1rem; }
-    textarea, input[type=text] { width: 100%; box-sizing: border-box; padding: .5rem; }
-    .option { display: flex; gap: .5rem; align-items: center; margin-top: .5rem; }
-    .option input[type=text] { flex: 1; }
-    .error { color: #b00020; margin: .25rem 0 0; }
-    .invalid { border: 2px solid #b00020; }
-    .flash { padding: .75rem; margin: 1rem 0; border-radius: 4px; }
-    .flash.success { background: #e6f4ea; }
-    .flash.info { background: #e8f0fe; }
-    button { margin-top: 1.5rem; padding: .6rem 1.2rem; }
-  </style>
-</head>
-<body>
+{% extends "base.html" %}
+{% block title %}Add multiple-choice question{% endblock %}
+{% block content %}
   <h1>Add multiple-choice question</h1>
 
-  {% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-      <div class="flash {{ category }}" role="status">{{ message }}</div>
-    {% endfor %}
-  {% endwith %}
-
-  <form method="post" novalidate>
+  <form method="post" novalidate id="question-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="form_token" value="{{ session['form_token'] }}">
 
     <label for="question_text">Question</label>
@@ -38,7 +15,7 @@
     <fieldset style="border:0; padding:0; margin-top:1rem;">
       <legend style="font-weight:600;">Answer options (mark the correct one)</legend>
       {% for i in (1, 2, 3) %}
-        <div class="option">
+        <div style="display:flex; gap:.5rem; align-items:center; margin-top:.5rem;">
           <input type="radio" name="correct" value="{{ i }}" id="correct_{{ i }}"
                  aria-label="Option {{ i }} is correct"
                  {{ 'checked' if form.correct == i|string }}>
@@ -56,11 +33,10 @@
 
   <script>
     // Prevent double submits: disable the button after the first click.
-    document.querySelector('form').addEventListener('submit', function (e) {
+    document.getElementById('question-form').addEventListener('submit', function (e) {
       var button = this.querySelector('button[type=submit]');
       if (button.disabled) { e.preventDefault(); return; }
       setTimeout(function () { button.disabled = true; }, 0);
     });
   </script>
-</body>
-</html>
+{% endblock %}

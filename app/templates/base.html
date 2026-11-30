@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - TCRR referee exam</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 56rem; margin: 0 auto; padding: 0 1rem 3rem; line-height: 1.45; }
+    nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding: .75rem 0; border-bottom: 1px solid #ccc; margin-bottom: 1.5rem; }
+    nav form { margin: 0 0 0 auto; }
+    nav button { margin: 0; padding: .25rem .75rem; }
+    label { display: block; font-weight: 600; margin-top: 1rem; }
+    textarea, input[type=text], input[type=email], input[type=password], input[type=number], select { width: 100%; box-sizing: border-box; padding: .5rem; font: inherit; }
+    .error { color: #b00020; margin: .25rem 0 0; }
+    .invalid { border: 2px solid #b00020; }
+    .flash { padding: .75rem; margin: 1rem 0; border-radius: 4px; }
+    .flash.success { background: #e6f4ea; }
+    .flash.info { background: #e8f0fe; }
+    .flash.error { background: #fce8e6; color: #b00020; }
+    .muted { color: #555; }
+    button, .button { margin-top: 1rem; padding: .6rem 1.2rem; font: inherit; cursor: pointer; }
+    .danger { background: #b00020; color: #fff; border: 0; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+    th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+    td form { display: inline; }
+    td button { margin: 0; padding: .2rem .6rem; }
+    .inline { display: inline; margin: 0; }
+  </style>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  {% if user %}
+  <nav aria-label="Main">
+    {% for label, endpoint in nav_links %}<a href="{{ url_for(endpoint) }}">{{ label }}</a>{% endfor %}
+    <form method="post" action="{{ url_for('auth.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <span class="muted">{{ user.name }}</span>
+      <button type="submit">Log out</button>
+    </form>
+  </nav>
+  {% endif %}
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+      <div class="flash {{ category }}" role="status">{{ message }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

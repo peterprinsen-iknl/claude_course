@@ -7,7 +7,7 @@ import uuid
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
 from .auth import current_user, examiner_required
-from .db import get_db
+from .db import transaction
 
 bp = Blueprint("questions", __name__)
 
@@ -51,9 +51,8 @@ def parse_correct(raw):
 
 
 def insert_question(question_text, options, correct, created_by):
-    db = get_db()
     question_id = str(uuid.uuid4())
-    with db:  # one transaction: no partial question is stored
+    with transaction() as db:  # one transaction: no partial question is stored
         db.execute(
             "INSERT INTO question (id, type, text, created_by) VALUES (?, 'multiple-choice', ?, ?)",
             (question_id, question_text.strip(), created_by),

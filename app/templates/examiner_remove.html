@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Remove examiner{% endblock %}
+{% block content %}
+<h1>Remove examiner</h1>
+<p>Remove <strong>{{ examiner.name }}</strong> ({{ examiner.email }})? They can no longer log in and are logged out immediately.
+Questions, invites and score overrides they created are kept.</p>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit" class="danger">Remove</button>
+  <a href="{{ url_for('accounts.examiner_list') }}">Cancel</a>
+</form>
+{% endblock %}
