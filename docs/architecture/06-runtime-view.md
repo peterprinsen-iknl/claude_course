@@ -92,7 +92,7 @@ sequenceDiagram
     end
 ```
 
-`POST /invites/<invite_id>/resend` sends the same link for statuses `invited` or `started`. `/invites/<invite_id>/revoke` sets `status = 'revoked'` unless the invite is already `submitted`.
+`POST /invites/<invite_id>/resend` sends the same link for statuses `invited` or `started`. `/invites/<invite_id>/revoke` sets `status = 'revoked'` unless the invite is already `submitted`. `GET /invites` (`invites.invite_list`) shows the personal link of every `invited` or `started` invite, built with `security.external_url`, so an examiner can open it to test the candidate's view (spec 004 FR-014); revoked and submitted invites show no link.
 
 ## Scenario 4: Taking the exam (start, autosave, resume, submit and scoring)
 

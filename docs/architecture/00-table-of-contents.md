@@ -17,4 +17,4 @@ This documentation follows the [arc42](https://arc42.org) template for architect
 11. [Risks and Technical Debt](11-risks-and-technical-debt.md)
 12. [Glossary](12-glossary.md)
 
-Last updated: 2026-11-30, from commit 5e24dd7
+Last updated: 2026-11-30, from commit 4392e19

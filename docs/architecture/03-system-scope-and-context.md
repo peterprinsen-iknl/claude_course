@@ -25,7 +25,7 @@ flowchart LR
 | Communication Partner | Inputs (to the system) | Outputs (from the system) |
 | --------------------- | ---------------------- | ------------------------- |
 | Candidate | Opens `/exam/<token>`, starts, answers questions (autosave), submits | Welcome page, questions, "Exam submitted" confirmation; the result only after an examiner released it (`attempt_result.released_at`) |
-| Examiner | Logs in; adds, edits, deletes questions; creates, resends, revokes invites; overrides question scores; releases or unreleases results | Question bank, invite list, results overview, CSV export (`/results.csv`), per-attempt review |
+| Examiner | Logs in; adds, edits, deletes questions; creates, resends, revokes invites; overrides question scores; releases or unreleases results | Question bank, invite list (with the personal link of each active invite), results overview, CSV export (`/results.csv`), per-attempt review |
 | Administrator | Everything an examiner can do, plus adding, removing and resending set-password mails for examiners | Examiner list; the first administrator is created only on the command line (`flask create-admin`) |
 | Source of the exam questions: IWF Technical Officials' Examination (PDF pair, questions and answers) | Read by `flask import-questions` / `flask export-default-questions`; the 101 IWF 2026 questions are shipped as `app/data/default_questions.json` and loaded once on a new database (`app/seed.py`) | Nothing is sent back |
 | Email recipients | None (no inbound mail) | Candidate: invitation with personal link ("Your invitation for the TCRR referee exam", `app/invites.py`). Examiner: set-password link, valid 48 hours, single use (`app/accounts.py`). No result mails are sent. |
